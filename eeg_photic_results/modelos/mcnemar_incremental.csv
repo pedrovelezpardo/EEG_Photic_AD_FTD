@@ -1,0 +1,2 @@
+comparison,both_correct,both_wrong,only_combined_correct,only_rest_correct,mcnemar_p
+rest_only vs combined (SVM_RBF),36,21,12,14,0.8450189828872681

@@ -1,0 +1,16 @@
+Feature set,Model,Balanced Accuracy,CI95% bootstrap,Macro-F1,AUC
+rest_only,LogReg_ElasticNet,0.500,"[0.394, 0.605]",0.492,0.646
+rest_only,SVM_RBF,0.577,"[0.472, 0.680]",0.571,0.689
+rest_only,RandomForest,0.510,"[0.408, 0.616]",0.504,0.653
+rest_only,GradBoost,0.389,"[0.297, 0.484]",0.379,0.591
+rest_only,XGBoost,0.417,"[0.320, 0.518]",0.411,0.328 (calibration issue)
+photic_only,LogReg_ElasticNet,0.369,"[0.274, 0.469]",0.369,0.527
+photic_only,SVM_RBF,0.428,"[0.328, 0.527]",0.424,0.611
+photic_only,RandomForest,0.422,"[0.339, 0.501]",0.380,0.691
+photic_only,GradBoost,0.408,"[0.314, 0.502]",0.394,0.602
+photic_only,XGBoost,0.406,"[0.312, 0.501]",0.387,0.399 (calibration issue)
+combined,LogReg_ElasticNet,0.451,"[0.351, 0.555]",0.453,0.654
+combined,SVM_RBF,0.543,"[0.442, 0.639]",0.535,0.715
+combined,RandomForest,0.501,"[0.419, 0.580]",0.471,0.747
+combined,GradBoost,0.535,"[0.447, 0.627]",0.527,0.764
+combined,XGBoost,0.582,"[0.493, 0.672]",0.561,0.333 (calibration issue)
