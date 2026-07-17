@@ -1,7 +1,0 @@
-Outcome,Model,Effect,β,SE,95% CI,p-value
-Driving Index 10 Hz (post),OLS ajustado por edad y sexo,AD vs CN,-5.177,3.034,"[-11.22, 0.87]",0.0922
-Driving Index 10 Hz (post),OLS ajustado por edad y sexo,FTD vs CN,-5.693,3.258,"[-12.18, 0.80]",0.0847
-"Theta/Alpha ratio (post, PHOTO 10Hz)",OLS ajustado por edad y sexo,AD vs CN,0.784,0.238,"[0.31, 1.26]",0.0015**
-"Theta/Alpha ratio (post, PHOTO 10Hz)",OLS ajustado por edad y sexo,FTD vs CN,0.587,0.255,"[0.08, 1.10]",0.0243*
-Driving Index (lme4 mixed),"Random intercept by subject, group × freq",AD@10Hz interaction (vs CN @ 5Hz),-6.956,2.377,"[-11.64, -2.27]",0.0038**
-Driving Index (lme4 mixed),"Random intercept by subject, group × freq",FTD@10Hz interaction (vs CN @ 5Hz),-6.737,2.665,"[-11.99, -1.49]",0.0121*
