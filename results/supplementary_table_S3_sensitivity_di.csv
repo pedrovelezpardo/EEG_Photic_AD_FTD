@@ -1,0 +1,4 @@
+Analysis,Transformation,β_AD_at_10Hz,SE,p_value,95%CI_lower,95%CI_upper,β_FTD_at_10Hz,SE,p_value,95%CI_lower,95%CI_upper
+Primary,Raw DI,-6.24,2.16,0.004,-10.47,-2.00,-6.16,2.36,0.009,-10.78,-1.54
+Sensitivity 1,log(1+DI),-0.53,0.21,0.010,-0.94,-0.13,-0.59,0.23,0.009,-1.03,-0.15
+Sensitivity 2,Winsorized 5/95%,-3.40,1.55,0.028,-6.43,-0.37,-3.46,1.69,0.041,-6.76,-0.15

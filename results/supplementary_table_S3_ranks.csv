@@ -1,0 +1,5 @@
+Test,Statistic,p_value,p_adjusted,interpretation
+Kruskal-Wallis (global),H=7.44,0.024,-,Significant global group effect
+Mann-Whitney CN vs AD,U=546,0.022,0.067 (Bonf),Marginal
+Mann-Whitney CN vs FTD,U=367,0.018,0.055 (Bonf),Marginal
+Mann-Whitney AD vs FTD,U=335,0.636,1.000 (Bonf),No difference (consistent with equivalence)
