@@ -1,0 +1,35 @@
+Sujetos con reposo y fótica: 83 {np.str_('AD'): np.int64(34), np.str_('CN'): np.int64(28), np.str_('FTD'): np.int64(21)} | características: reposo 42, fóticas 186
+    rest_only | LogReg_ElasticNet | PCA False | bal 0.425 [0.320, 0.534] | F1 0.426 | AUC 0.620 [0.533, 0.712] | 2 s | total 9 s
+    rest_only |           SVM_RBF | PCA False | bal 0.541 [0.435, 0.648] | F1 0.539 | AUC 0.651 [0.560, 0.745] | 0 s | total 15 s
+    rest_only |      RandomForest | PCA False | bal 0.514 [0.407, 0.623] | F1 0.510 | AUC 0.665 [0.577, 0.754] | 10 s | total 21 s
+    rest_only |         GradBoost | PCA False | bal 0.466 [0.362, 0.572] | F1 0.463 | AUC 0.644 [0.554, 0.740] | 19 s | total 27 s
+    rest_only |           XGBoost | PCA False | bal 0.448 [0.353, 0.545] | F1 0.437 | AUC 0.638 [0.547, 0.727] | 5 s | total 34 s
+  photic_only | LogReg_ElasticNet | PCA False | bal 0.379 [0.279, 0.481] | F1 0.383 | AUC 0.565 [0.476, 0.653] | 13 s | total 40 s
+  photic_only |           SVM_RBF | PCA False | bal 0.415 [0.318, 0.513] | F1 0.407 | AUC 0.589 [0.504, 0.674] | 0 s | total 46 s
+  photic_only |      RandomForest | PCA False | bal 0.472 [0.368, 0.579] | F1 0.471 | AUC 0.680 [0.591, 0.767] | 11 s | total 52 s
+  photic_only |         GradBoost | PCA False | bal 0.515 [0.410, 0.621] | F1 0.519 | AUC 0.714 [0.620, 0.800] | 55 s | total 72 s
+  photic_only |           XGBoost | PCA False | bal 0.502 [0.401, 0.603] | F1 0.493 | AUC 0.698 [0.603, 0.790] | 16 s | total 78 s
+     combined | LogReg_ElasticNet | PCA False | bal 0.356 [0.255, 0.456] | F1 0.360 | AUC 0.513 [0.425, 0.603] | 16 s | total 84 s
+     combined |           SVM_RBF | PCA False | bal 0.497 [0.397, 0.599] | F1 0.494 | AUC 0.627 [0.539, 0.715] | 0 s | total 90 s
+     combined |      RandomForest | PCA False | bal 0.504 [0.398, 0.609] | F1 0.500 | AUC 0.683 [0.590, 0.773] | 12 s | total 96 s
+     combined |         GradBoost | PCA False | bal 0.420 [0.327, 0.513] | F1 0.408 | AUC 0.643 [0.550, 0.738] | 65 s | total 103 s
+     combined |           XGBoost | PCA False | bal 0.491 [0.393, 0.591] | F1 0.482 | AUC 0.685 [0.590, 0.775] | 19 s | total 108 s
+    rest_only |           SVM_RBF | PCA  True | bal 0.573 [0.466, 0.679] | F1 0.567 | AUC 0.656 [0.566, 0.754] | 0 s | total 114 s
+    rest_only | LogReg_ElasticNet | PCA  True | bal 0.500 [0.392, 0.608] | F1 0.492 | AUC 0.655 [0.563, 0.746] | 0 s | total 119 s
+  photic_only |           SVM_RBF | PCA  True | bal 0.379 [0.278, 0.483] | F1 0.382 | AUC 0.593 [0.514, 0.673] | 0 s | total 125 s
+  photic_only | LogReg_ElasticNet | PCA  True | bal 0.369 [0.273, 0.469] | F1 0.374 | AUC 0.613 [0.524, 0.702] | 2 s | total 131 s
+     combined |           SVM_RBF | PCA  True | bal 0.468 [0.362, 0.576] | F1 0.470 | AUC 0.635 [0.550, 0.724] | 0 s | total 136 s
+     combined | LogReg_ElasticNet | PCA  True | bal 0.446 [0.344, 0.551] | F1 0.444 | AUC 0.580 [0.491, 0.670] | 2 s | total 142 s
+
+McNemar exacto, reposo frente a combinado
+   {'model': 'SVM_RBF', 'ambos_bien': 36, 'ambos_mal': 28, 'solo_combinado': 8, 'solo_reposo': 11, 'p_exacta': np.float64(0.6476058959960938)}
+   {'model': 'LogReg_ElasticNet', 'ambos_bien': 23, 'ambos_mal': 38, 'solo_combinado': 8, 'solo_reposo': 14, 'p_exacta': np.float64(0.28627872467041016)}
+
+H5 del protocolo: permutación pareada por sujeto (5000 intercambios), combinado frente a reposo
+   {'model': 'LogReg_ElasticNet', 'delta': -0.06909430438842201, 'p_unilateral': np.float64(0.9032193561287742), 'p_bilateral': np.float64(0.23135372925414918), 'n_perm': 5000, 'delta_al_menos_005': False}
+   {'model': 'SVM_RBF', 'delta': -0.04365079365079361, 'p_unilateral': np.float64(0.7810437912417516), 'p_bilateral': np.float64(0.47690461907618475), 'n_perm': 5000, 'delta_al_menos_005': False}
+
+Permutación (500 etiquetados al azar): H4 (fóticos, red elástica) y conjunto combinado
+   photic_only | LogReg_ElasticNet: observada 0.379 | nulo 0.329 (DE 0.060) | p = 0.1956 | 1642 s
+   combined | LogReg_ElasticNet: observada 0.356 | nulo 0.329 (DE 0.061) | p = 0.3214 | 2020 s
+   combined | SVM_RBF: observada 0.497 | nulo 0.326 (DE 0.070) | p = 0.0100 | 39 s

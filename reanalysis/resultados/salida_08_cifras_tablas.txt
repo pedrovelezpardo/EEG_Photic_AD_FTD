@@ -1,0 +1,3 @@
+Excluidos del análisis principal: [('sub-016', 'AD', 'too_many_bad:6'), ('sub-081', 'FTD', 'too_many_bad:5')]
+Aviso: hay sujetos sin índice en ninguna frecuencia; el modelo usa 85 de 86
+367 cifras, 3 tablas del artículo y 17 del suplemento en reanalysis/resultados

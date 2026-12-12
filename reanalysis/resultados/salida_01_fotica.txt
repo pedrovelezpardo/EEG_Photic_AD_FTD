@@ -1,0 +1,11 @@
+fotica: mne 1.13.2, numpy 2.4.6 | 88 sujetos, 1 por procesar
+  1/1 sub-014: ok (5 s) | 6 s
+reanalysis/derivados/features_fotica_minimo.csv: 88 sujetos, 255 columnas
+reanalysis/derivados/features_fotica_ica_regla.csv: 86 sujetos, 254 columnas
+reanalysis/derivados/features_fotica_ica_sin_regla.csv: 86 sujetos, 254 columnas
+reanalysis/derivados/features_fotica_epoca_1s.csv: 86 sujetos, 73 columnas
+reanalysis/derivados/features_fotica_epoca_4s.csv: 86 sujetos, 73 columnas
+reanalysis/derivados/features_fotica_umbral_200.csv: 86 sujetos, 235 columnas
+reanalysis/derivados/features_fotica_ojos_ambos.csv: 86 sujetos, 235 columnas
+reanalysis/derivados/features_fotica_rechazo_protocolo.csv: 86 sujetos, 235 columnas
+reanalysis/derivados/features_fotica_ref_promedio.csv: 86 sujetos, 235 columnas

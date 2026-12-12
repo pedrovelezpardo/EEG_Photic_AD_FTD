@@ -1,0 +1,19 @@
+reposo: mne 1.13.2, numpy 2.4.6 | 18 sujetos, 18 por procesar
+  1/18 sub-066: ok (10 s) | 11 s
+  2/18 sub-067: ok (14 s) | 15 s
+  3/18 sub-064: ok (16 s) | 17 s
+  4/18 sub-068: ok (11 s) | 22 s
+  5/18 sub-069: ok (11 s) | 26 s
+  6/18 sub-065: ok (26 s) | 26 s
+  7/18 sub-070: ok (11 s) | 28 s
+  8/18 sub-072: ok (13 s) | 38 s
+  9/18 sub-071: ok (19 s) | 41 s
+  10/18 sub-076: bads:5 (0 s) | 41 s
+  11/18 sub-073: ok (19 s) | 45 s
+  12/18 sub-074: ok (23 s) | 51 s
+  13/18 sub-077: ok (14 s) | 55 s
+  14/18 sub-075: ok (20 s) | 59 s
+  15/18 sub-078: ok (20 s) | 66 s
+  16/18 sub-079: ok (16 s) | 67 s
+  17/18 sub-080: ok (16 s) | 71 s
+  18/18 sub-081: ok (17 s) | 76 s

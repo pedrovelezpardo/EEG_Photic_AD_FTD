@@ -1,0 +1,5 @@
+"modelo","escala","con_mmse","estimacion_FTD_menos_AD","li","ls","p","n"
+"post_10Hz_di ~ group_label + age + sex_M + post_10Hz_nep","original",FALSE,0.0807806902544677,-4.49404185542273,4.65560323593167,0.971825796991903,53
+"post_10Hz_di ~ group_label + mmse + age + sex_M + post_10Hz_nep","original",TRUE,0.816015851403383,-4.45690802548053,6.0889397282873,0.756927559963427,53
+"log(post_10Hz_di) ~ group_label + age + sex_M + post_10Hz_nep","log",FALSE,-0.12867681111451,-0.821149898737071,0.56379627650805,0.710331936051206,53
+"log(post_10Hz_di) ~ group_label + mmse + age + sex_M + post_10Hz_nep","log",TRUE,0.116389096310158,-0.688409032591839,0.921187225212155,0.772380392097168,53

@@ -1,0 +1,13 @@
+"name","group_label","con_datos","mediana","p25","p75","minimo","maximo","con_2_o_mas"
+"post_10Hz_nep","CN",29,2,2,3,2,7,29
+"post_10Hz_nep","AD",32,2,2,2.25,1,7,29
+"post_10Hz_nep","FTD",21,2,2,2,1,5,20
+"post_15Hz_nep","CN",29,2,2,2,2,7,29
+"post_15Hz_nep","AD",33,2,2,2,1,5,31
+"post_15Hz_nep","FTD",20,2,2,2,1,9,19
+"post_20Hz_nep","CN",28,2,2,2,2,5,28
+"post_20Hz_nep","AD",34,2,2,2,1,4,33
+"post_20Hz_nep","FTD",21,2,2,2,2,4,21
+"post_5Hz_nep","CN",27,4,2,5,1,6,26
+"post_5Hz_nep","AD",34,2.5,2,5,1,7,29
+"post_5Hz_nep","FTD",20,2,2,5,1,10,18

@@ -1,0 +1,17 @@
+Registros: 88; con marcadores de ojos: 86
+Bloques a 5, 10, 15 y 20 Hz: 401
+Estado al inicio del bloque: {'closed': 400, 'open': 1} | con un marcador de ojos antes del inicio: 307
+Duración del bloque (s): mediana 10.0 (P25 9.9, P75 10.0; n = 401)
+Primera apertura después del inicio (s): mediana 2.0 (P25 1.7, P75 2.4; n = 371)
+Cierre siguiente (s): mediana 5.4 (P25 5.0, P75 5.9; n = 370)
+5 Hz | ojos cerrados (s) mediana 6.2 (P25 5.3, P75 11.3; n = 88) | ojos abiertos (s) mediana 3.6 (P25 2.8, P75 5.4; n = 88) | fracción cerrada mediana 0.7 (P25 0.6, P75 0.7; n = 84)
+10 Hz | ojos cerrados (s) mediana 5.5 (P25 5.1, P75 6.0; n = 88) | ojos abiertos (s) mediana 2.9 (P25 2.7, P75 3.4; n = 88) | fracción cerrada mediana 0.7 (P25 0.6, P75 0.7; n = 85)
+15 Hz | ojos cerrados (s) mediana 5.5 (P25 5.1, P75 5.9; n = 88) | ojos abiertos (s) mediana 3.0 (P25 2.6, P75 3.3; n = 88) | fracción cerrada mediana 0.7 (P25 0.6, P75 0.7; n = 86)
+20 Hz | ojos cerrados (s) mediana 5.5 (P25 5.1, P75 5.8; n = 88) | ojos abiertos (s) mediana 3.0 (P25 2.6, P75 3.2; n = 88) | fracción cerrada mediana 0.6 (P25 0.6, P75 0.7; n = 87)
+Registros sin marcadores de ojos: ['sub-022', 'sub-086']
+Primer marcador de ojos del registro: {'open eyes': 84, 'ninguno': 2, 'closed eyes': 2}
+Tiempo hasta el primer tren (s): mediana 9.5 (P25 3.8, P75 15.8; n = 87)
+Trenes por frecuencia y registro: {5: {0: 4, 1: 46, 2: 38}, 10: {0: 3, 1: 75, 2: 9, 4: 1}, 15: {0: 2, 1: 78, 2: 8}, 20: {0: 1, 1: 86, 2: 1}}
+Trenes sin ningún marcador de ojos antes ni dentro (estado desconocido según el protocolo): 12 en 3 registros
+Trenes sin cambio de ojos dentro: 26 de 401
+Otras frecuencias de tren: {'25Hz': 6, '30Hz': 2, '3Hz': 1, '7Hz': 1} (registros)

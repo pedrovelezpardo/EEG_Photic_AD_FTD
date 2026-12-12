@@ -1,31 +1,30 @@
 cff-version: 1.2.0
-message: "If you use this software or data, please cite it as below."
-title: "Selective 10-Hz photic driving deficit shared between Alzheimer's and frontotemporal dementia"
+message: "If you use this code or the derived data, please cite them as below."
 type: software
+title: "EEG_Photic_AD_FTD: analysis code and derived subject-level features for photic driving in Alzheimer's disease and frontotemporal dementia"
+version: "2.0.0"
+date-released: "2026-12-11"
 authors:
-  - family-names: Velez-Pardo
-    given-names: Pedro
+  - family-names: "Velez-Pardo"
+    given-names: "Pedro"
     orcid: "https://orcid.org/0009-0006-3850-0440"
-    affiliation: "Programa de Psicología, Universidad CES, Medellín, Colombia"
-    email: pvelez@ces.edu.co
-  - family-names: Montoya Monsalve
-    given-names: Ricardo
+    affiliation: "Psychology Program, Faculty of Social and Human Sciences, Universidad CES"
+  - family-names: "Montoya Monsalve"
+    given-names: "Ricardo"
     orcid: "https://orcid.org/0009-0001-0175-0271"
-    affiliation: "Programa de Psicología, Universidad CES, Medellín, Colombia"
-  - family-names: Vasquez
-    given-names: Daniel
+    affiliation: "Psychology Program, Faculty of Social and Human Sciences, Universidad CES"
+  - family-names: "Vasquez"
+    given-names: "Daniel"
     orcid: "https://orcid.org/0000-0002-2586-162X"
-    affiliation: "Grupo de Neurociencias de Antioquia (GNA), Universidad de Antioquia, Medellín, Colombia"
-  - family-names: Campuzano Cortina
-    given-names: Sofía
+    affiliation: "Grupo de Neurociencias de Antioquia (GNA), Universidad de Antioquia"
+  - family-names: "Campuzano Cortina"
+    given-names: "Sofía"
     orcid: "https://orcid.org/0000-0003-3805-0460"
-    affiliation: "Programa de Psicología, Universidad CES, Medellín, Colombia"
-  - family-names: Montoya Guevara
-    given-names: Eduardo
+    affiliation: "Psychology Program, Faculty of Social and Human Sciences, Universidad CES"
+  - family-names: "Montoya Guevara"
+    given-names: "Eduardo"
     orcid: "https://orcid.org/0000-0003-0321-8294"
-    affiliation: "Grupo de Neurociencias de Antioquia (GNA), Universidad de Antioquia, Medellín, Colombia"
-date-released: "2026-07-16"
-version: "v1.0-submission"
+    affiliation: "Grupo de Neurociencias de Antioquia (GNA), Universidad de Antioquia"
 repository-code: "https://github.com/pedrovelezpardo/EEG_Photic_AD_FTD"
 license: MIT
 keywords:
@@ -34,11 +33,51 @@ keywords:
   - EEG
   - photic driving
   - alpha rhythm
-  - biomarker
-  - reproducible research
+  - OpenNeuro
 abstract: >-
-  Companion repository for the manuscript on a selective 10-Hz photic
-  driving deficit shared between Alzheimer's disease and frontotemporal
-  dementia, using OpenNeuro datasets ds004504 and ds006036. Contains
-  analysis code (Python + R), subject-level derived features, statistical
-  outputs, publication figures, and the manuscript source (LaTeX).
+  Code, subject-level features and outputs of a secondary analysis of photic driving in Alzheimer's disease,
+  frontotemporal dementia and cognitively normal participants, with the OpenNeuro datasets ds006036 version 1.1.0
+  (photic stimulation EEG) and ds004504 version 1.0.9 (resting-state EEG). The scripts go from the raw recordings
+  to every number, table and figure of the manuscript "Photic driving at 10 Hz in Alzheimer's disease and
+  frontotemporal dementia and its overlap with endogenous alpha activity".
+references:
+  - type: data
+    title: "A complementary dataset of open-eyes EEG recordings in a photo-stimulation setting from: Alzheimer's disease, Frontotemporal dementia and Healthy subjects"
+    version: "1.1.0"
+    doi: "10.18112/openneuro.ds006036.v1.1.0"
+    publisher:
+      name: "OpenNeuro"
+    license: CC0-1.0
+    authors:
+      - {given-names: "Aimilia", family-names: "Ntetska"}
+      - {given-names: "Andreas", family-names: "Miltiadous"}
+      - {given-names: "Alexandros T.", family-names: "Tzallas"}
+      - {given-names: "Katerina D.", family-names: "Tzimourta"}
+      - {given-names: "Theodora", family-names: "Afrantou"}
+      - {given-names: "Panagiotis", family-names: "Ioannidis"}
+      - {given-names: "Dimitrios G.", family-names: "Tsalikakis"}
+      - {given-names: "Nikolaos", family-names: "Grigoriadis"}
+      - {given-names: "Pantelis", family-names: "Angelidis"}
+      - {given-names: "Konstantinos", family-names: "Sakkas"}
+      - {given-names: "Emmanouil D.", family-names: "Oikonomou"}
+      - {given-names: "Nikolaos", family-names: "Giannakeas"}
+      - {given-names: "Markos G.", family-names: "Tsipouras"}
+  - type: data
+    title: "A dataset of EEG recordings from: Alzheimer's disease, Frontotemporal dementia and Healthy subjects"
+    version: "1.0.9"
+    url: "https://openneuro.org/datasets/ds004504/versions/1.0.9"
+    publisher:
+      name: "OpenNeuro"
+    license: CC0-1.0
+    authors:
+      - {given-names: "Andreas", family-names: "Miltiadous"}
+      - {given-names: "Katerina D.", family-names: "Tzimourta"}
+      - {given-names: "Theodora", family-names: "Afrantou"}
+      - {given-names: "Panagiotis", family-names: "Ioannidis"}
+      - {given-names: "Nikolaos", family-names: "Grigoriadis"}
+      - {given-names: "Dimitrios G.", family-names: "Tsalikakis"}
+      - {given-names: "Pantelis", family-names: "Angelidis"}
+      - {given-names: "Markos G.", family-names: "Tsipouras"}
+      - {given-names: "Evripidis", family-names: "Glavas"}
+      - {given-names: "Nikolaos", family-names: "Giannakeas"}
+      - {given-names: "Alexandros T.", family-names: "Tzallas"}

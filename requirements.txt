@@ -1,18 +1,10 @@
-# EEG preprocessing and feature extraction
-mne==1.12.1
-
-# Scientific computing
-numpy>=1.24
-scipy==1.13
-pandas>=2.0
-
-# Statistical modeling
-statsmodels==0.14
-scikit-learn==1.7.2
-
-# Boosted trees (used but reported as sensitivity)
-xgboost>=2.0
-
-# Plotting
-matplotlib>=3.7
-seaborn>=0.13
+# Python 3.11. Versions used for the results (Supplementary Table S1 of the manuscript).
+mne==1.13.2
+numpy==2.4.6
+scipy==1.17.1
+pandas==2.3.3
+scikit-learn==1.9.1
+xgboost==3.2.0
+matplotlib==3.11.2
+# download/download_openneuro.py and relabeling/02_reetiquetado_ds006036.py
+requests==2.34.2

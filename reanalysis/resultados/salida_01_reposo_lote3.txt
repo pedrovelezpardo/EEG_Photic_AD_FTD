@@ -1,0 +1,5 @@
+reposo: mne 1.13.2, numpy 2.4.6 | 4 sujetos, 4 por procesar
+  1/4 sub-085: ok (12 s) | 13 s
+  2/4 sub-084: ok (13 s) | 13 s
+  3/4 sub-082: ok (15 s) | 16 s
+  4/4 sub-083: ok (56 s) | 56 s

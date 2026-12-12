@@ -1,0 +1,5 @@
+Figure_1: Figure_1.pdf, Figure_1.tiff, Figure_1_vista_previa.png
+Figure_2: Figure_2.pdf, Figure_2.tiff, Figure_2_vista_previa.png
+Figure_3: Figure_3.pdf, Figure_3.tiff, Figure_3_vista_previa.png
+Figure_4: Figure_4.pdf, Figure_4.tiff, Figure_4_vista_previa.png
+Figure_5: Figure_5.pdf, Figure_5.tiff, Figure_5_vista_previa.png

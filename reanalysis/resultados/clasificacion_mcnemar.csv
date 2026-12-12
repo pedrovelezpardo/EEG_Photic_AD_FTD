@@ -1,0 +1,3 @@
+model,ambos_bien,ambos_mal,solo_combinado,solo_reposo,p_exacta
+SVM_RBF,36,28,8,11,0.6476058959960938
+LogReg_ElasticNet,23,38,8,14,0.28627872467041016

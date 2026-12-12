@@ -1,0 +1,53 @@
+participants.tsv idéntico en 1.0.7 y 1.1.0: True
+
+1. Registros de la 1.1.0 hallados en la 1.0.7 por la clave del .fdt: 85 de 88
+   Contenido nuevo en la 1.1.0 (sin par en la 1.0.7): sub-038 (372.1 s), sub-065 (324.8 s), sub-086 (697.7 s)
+   Contenido de la 1.0.7 que ya no está en la 1.1.0: sub-064 (410.1 s), sub-065 (220.7 s), sub-078 (354.6 s)
+   ¿Cada registro de la 1.0.7 aparece una sola vez?  True
+   events.tsv con la misma clave que el de su registro en la 1.0.7: 85 de 85 | eeg.set con la misma clave: 0
+
+2. Registros hallados en ambas versiones que cambian de identificador: 83 de 85
+   cambian de grupo: 0 | cambian de sexo: 42 | diferencia de edad: mediana 6 años, máxima 25 | diferencia de MMSE: mediana 2, máxima 19
+grupo según id 1.1.0   A   C   F
+grupo según id 1.0.7            
+A                     36   0   0
+C                      0  25   0
+F                      0   0  22
+
+3. Duración de cada registro en features_ica.csv frente a cada versión (|diferencia| < 0,05 s):
+   v1_0_7: coinciden 86 de 86
+   v1_1_0: coinciden 2 de 86
+
+4a. Correlación de rangos dentro de grupo entre el registro fótico (ojos cerrados, mediana de los cuatro
+    bloques) y el registro de reposo de ds004504 que cada etiquetado le asigna:
+                  1.0.7 (análisis original), n=83  1.1.0 (corregido), n=81
+post_Prel_delta                             -0.17                     0.59
+post_Prel_theta                              0.14                     0.65
+post_Prel_alpha                             -0.09                     0.68
+post_Prel_beta                               0.00                     0.62
+post_Prel_gamma                             -0.08                     0.48
+post_tar                                    -0.04                     0.70
+post_IAF                                    -0.06                     0.74
+cent_Prel_delta                             -0.06                     0.49
+cent_Prel_theta                              0.03                     0.62
+cent_Prel_alpha                             -0.06                     0.68
+cent_Prel_beta                               0.07                     0.56
+cent_Prel_gamma                             -0.11                     0.44
+cent_tar                                    -0.08                     0.74
+cent_IAF                                     0.01                     0.67
+front_Prel_delta                            -0.13                     0.53
+front_Prel_theta                             0.03                     0.57
+front_Prel_alpha                            -0.12                     0.69
+front_Prel_beta                              0.07                     0.55
+front_Prel_gamma                            -0.16                     0.41
+front_tar                                   -0.11                     0.72
+front_IAF                                   -0.04                     0.57
+    media de las 21 medidas: {'1.0.7 (análisis original), n=83': -0.046, '1.1.0 (corregido), n=81': 0.604}
+    1.0.7 (análisis original), n=83: media -0.046; percentil en 2000 emparejamientos al azar dentro de grupo 24.1 (nulo: media -0.000, P2,5-P97,5 -0.122 a 0.128)
+    1.1.0 (corregido), n=81: media 0.604; percentil en 2000 emparejamientos al azar dentro de grupo 100.0 (nulo: media -0.000, P2,5-P97,5 -0.122 a 0.128)
+
+4b. Identificación dentro de grupo con las 21 medidas (correlación entre perfiles):
+    1.0.7 (análisis original): aciertos 2 de 83 (al azar se esperarían 2.9); rango mediano de la pareja asignada 15
+    1.1.0 (corregido): aciertos 15 de 81 (al azar se esperarían 2.8); rango mediano de la pareja asignada 4
+
+Mapa guardado en relabeling/mapa_ds006036_v1.0.7_a_v1.1.0.csv

@@ -1,0 +1,229 @@
+feature,condition,region,measure
+rest_post_P_delta,"Resting state, eyes closed (ds004504)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, delta band (1-4 Hz)"
+rest_post_Prel_delta,"Resting state, eyes closed (ds004504)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, delta band (1-4 Hz) over 1-45 Hz"
+rest_post_P_theta,"Resting state, eyes closed (ds004504)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, theta band (4-8 Hz)"
+rest_post_Prel_theta,"Resting state, eyes closed (ds004504)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, theta band (4-8 Hz) over 1-45 Hz"
+rest_post_P_alpha,"Resting state, eyes closed (ds004504)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, alpha band (8-13 Hz)"
+rest_post_Prel_alpha,"Resting state, eyes closed (ds004504)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, alpha band (8-13 Hz) over 1-45 Hz"
+rest_post_P_beta,"Resting state, eyes closed (ds004504)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, beta band (13-30 Hz)"
+rest_post_Prel_beta,"Resting state, eyes closed (ds004504)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, beta band (13-30 Hz) over 1-45 Hz"
+rest_post_P_gamma,"Resting state, eyes closed (ds004504)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, gamma band (30-45 Hz)"
+rest_post_Prel_gamma,"Resting state, eyes closed (ds004504)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, gamma band (30-45 Hz) over 1-45 Hz"
+rest_post_tar,"Resting state, eyes closed (ds004504)","posterior (O1, O2, P3, P4, Pz, P7, P8)",theta/alpha power ratio
+rest_post_sfr,"Resting state, eyes closed (ds004504)","posterior (O1, O2, P3, P4, Pz, P7, P8)","slow/fast ratio, (delta + theta)/(alpha + beta)"
+rest_post_IAF,"Resting state, eyes closed (ds004504)","posterior (O1, O2, P3, P4, Pz, P7, P8)","individual alpha frequency, spectral peak in 7-13 Hz"
+rest_post_alpha_peak_amp,"Resting state, eyes closed (ds004504)","posterior (O1, O2, P3, P4, Pz, P7, P8)",power at the alpha peak
+rest_cent_P_delta,"Resting state, eyes closed (ds004504)","central (C3, C4, Cz)","absolute power, delta band (1-4 Hz)"
+rest_cent_Prel_delta,"Resting state, eyes closed (ds004504)","central (C3, C4, Cz)","relative power, delta band (1-4 Hz) over 1-45 Hz"
+rest_cent_P_theta,"Resting state, eyes closed (ds004504)","central (C3, C4, Cz)","absolute power, theta band (4-8 Hz)"
+rest_cent_Prel_theta,"Resting state, eyes closed (ds004504)","central (C3, C4, Cz)","relative power, theta band (4-8 Hz) over 1-45 Hz"
+rest_cent_P_alpha,"Resting state, eyes closed (ds004504)","central (C3, C4, Cz)","absolute power, alpha band (8-13 Hz)"
+rest_cent_Prel_alpha,"Resting state, eyes closed (ds004504)","central (C3, C4, Cz)","relative power, alpha band (8-13 Hz) over 1-45 Hz"
+rest_cent_P_beta,"Resting state, eyes closed (ds004504)","central (C3, C4, Cz)","absolute power, beta band (13-30 Hz)"
+rest_cent_Prel_beta,"Resting state, eyes closed (ds004504)","central (C3, C4, Cz)","relative power, beta band (13-30 Hz) over 1-45 Hz"
+rest_cent_P_gamma,"Resting state, eyes closed (ds004504)","central (C3, C4, Cz)","absolute power, gamma band (30-45 Hz)"
+rest_cent_Prel_gamma,"Resting state, eyes closed (ds004504)","central (C3, C4, Cz)","relative power, gamma band (30-45 Hz) over 1-45 Hz"
+rest_cent_tar,"Resting state, eyes closed (ds004504)","central (C3, C4, Cz)",theta/alpha power ratio
+rest_cent_sfr,"Resting state, eyes closed (ds004504)","central (C3, C4, Cz)","slow/fast ratio, (delta + theta)/(alpha + beta)"
+rest_cent_IAF,"Resting state, eyes closed (ds004504)","central (C3, C4, Cz)","individual alpha frequency, spectral peak in 7-13 Hz"
+rest_cent_alpha_peak_amp,"Resting state, eyes closed (ds004504)","central (C3, C4, Cz)",power at the alpha peak
+rest_front_P_delta,"Resting state, eyes closed (ds004504)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, delta band (1-4 Hz)"
+rest_front_Prel_delta,"Resting state, eyes closed (ds004504)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, delta band (1-4 Hz) over 1-45 Hz"
+rest_front_P_theta,"Resting state, eyes closed (ds004504)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, theta band (4-8 Hz)"
+rest_front_Prel_theta,"Resting state, eyes closed (ds004504)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, theta band (4-8 Hz) over 1-45 Hz"
+rest_front_P_alpha,"Resting state, eyes closed (ds004504)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, alpha band (8-13 Hz)"
+rest_front_Prel_alpha,"Resting state, eyes closed (ds004504)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, alpha band (8-13 Hz) over 1-45 Hz"
+rest_front_P_beta,"Resting state, eyes closed (ds004504)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, beta band (13-30 Hz)"
+rest_front_Prel_beta,"Resting state, eyes closed (ds004504)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, beta band (13-30 Hz) over 1-45 Hz"
+rest_front_P_gamma,"Resting state, eyes closed (ds004504)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, gamma band (30-45 Hz)"
+rest_front_Prel_gamma,"Resting state, eyes closed (ds004504)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, gamma band (30-45 Hz) over 1-45 Hz"
+rest_front_tar,"Resting state, eyes closed (ds004504)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)",theta/alpha power ratio
+rest_front_sfr,"Resting state, eyes closed (ds004504)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","slow/fast ratio, (delta + theta)/(alpha + beta)"
+rest_front_IAF,"Resting state, eyes closed (ds004504)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","individual alpha frequency, spectral peak in 7-13 Hz"
+rest_front_alpha_peak_amp,"Resting state, eyes closed (ds004504)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)",power at the alpha peak
+photic_post_5Hz_P_delta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, delta band (1-4 Hz)"
+photic_post_5Hz_Prel_delta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, delta band (1-4 Hz) over 1-45 Hz"
+photic_post_5Hz_P_theta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, theta band (4-8 Hz)"
+photic_post_5Hz_Prel_theta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, theta band (4-8 Hz) over 1-45 Hz"
+photic_post_5Hz_P_alpha,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, alpha band (8-13 Hz)"
+photic_post_5Hz_Prel_alpha,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, alpha band (8-13 Hz) over 1-45 Hz"
+photic_post_5Hz_P_beta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, beta band (13-30 Hz)"
+photic_post_5Hz_Prel_beta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, beta band (13-30 Hz) over 1-45 Hz"
+photic_post_5Hz_P_gamma,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, gamma band (30-45 Hz)"
+photic_post_5Hz_Prel_gamma,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, gamma band (30-45 Hz) over 1-45 Hz"
+photic_post_5Hz_tar,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)",theta/alpha power ratio
+photic_post_5Hz_sfr,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","slow/fast ratio, (delta + theta)/(alpha + beta)"
+photic_post_5Hz_IAF,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","individual alpha frequency, spectral peak in 7-13 Hz"
+photic_post_5Hz_di,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)",driving index at the stimulation frequency
+photic_post_5Hz_h2,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)",driving index at the second harmonic
+photic_post_5Hz_h3,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)",driving index at the third harmonic
+photic_cent_5Hz_P_delta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, delta band (1-4 Hz)"
+photic_cent_5Hz_Prel_delta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, delta band (1-4 Hz) over 1-45 Hz"
+photic_cent_5Hz_P_theta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, theta band (4-8 Hz)"
+photic_cent_5Hz_Prel_theta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, theta band (4-8 Hz) over 1-45 Hz"
+photic_cent_5Hz_P_alpha,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, alpha band (8-13 Hz)"
+photic_cent_5Hz_Prel_alpha,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, alpha band (8-13 Hz) over 1-45 Hz"
+photic_cent_5Hz_P_beta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, beta band (13-30 Hz)"
+photic_cent_5Hz_Prel_beta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, beta band (13-30 Hz) over 1-45 Hz"
+photic_cent_5Hz_P_gamma,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, gamma band (30-45 Hz)"
+photic_cent_5Hz_Prel_gamma,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, gamma band (30-45 Hz) over 1-45 Hz"
+photic_cent_5Hz_tar,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)",theta/alpha power ratio
+photic_cent_5Hz_sfr,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","slow/fast ratio, (delta + theta)/(alpha + beta)"
+photic_cent_5Hz_IAF,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","individual alpha frequency, spectral peak in 7-13 Hz"
+photic_cent_5Hz_di,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)",driving index at the stimulation frequency
+photic_cent_5Hz_h2,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)",driving index at the second harmonic
+photic_cent_5Hz_h3,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)",driving index at the third harmonic
+photic_front_5Hz_P_delta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, delta band (1-4 Hz)"
+photic_front_5Hz_Prel_delta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, delta band (1-4 Hz) over 1-45 Hz"
+photic_front_5Hz_P_theta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, theta band (4-8 Hz)"
+photic_front_5Hz_Prel_theta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, theta band (4-8 Hz) over 1-45 Hz"
+photic_front_5Hz_P_alpha,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, alpha band (8-13 Hz)"
+photic_front_5Hz_Prel_alpha,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, alpha band (8-13 Hz) over 1-45 Hz"
+photic_front_5Hz_P_beta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, beta band (13-30 Hz)"
+photic_front_5Hz_Prel_beta,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, beta band (13-30 Hz) over 1-45 Hz"
+photic_front_5Hz_P_gamma,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, gamma band (30-45 Hz)"
+photic_front_5Hz_Prel_gamma,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, gamma band (30-45 Hz) over 1-45 Hz"
+photic_front_5Hz_tar,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)",theta/alpha power ratio
+photic_front_5Hz_sfr,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","slow/fast ratio, (delta + theta)/(alpha + beta)"
+photic_front_5Hz_IAF,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","individual alpha frequency, spectral peak in 7-13 Hz"
+photic_front_5Hz_di,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)",driving index at the stimulation frequency
+photic_front_5Hz_h2,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)",driving index at the second harmonic
+photic_front_5Hz_h3,"Photic stimulation at 5 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)",driving index at the third harmonic
+photic_post_10Hz_P_delta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, delta band (1-4 Hz)"
+photic_post_10Hz_Prel_delta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, delta band (1-4 Hz) over 1-45 Hz"
+photic_post_10Hz_P_theta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, theta band (4-8 Hz)"
+photic_post_10Hz_Prel_theta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, theta band (4-8 Hz) over 1-45 Hz"
+photic_post_10Hz_P_alpha,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, alpha band (8-13 Hz)"
+photic_post_10Hz_Prel_alpha,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, alpha band (8-13 Hz) over 1-45 Hz"
+photic_post_10Hz_P_beta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, beta band (13-30 Hz)"
+photic_post_10Hz_Prel_beta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, beta band (13-30 Hz) over 1-45 Hz"
+photic_post_10Hz_P_gamma,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, gamma band (30-45 Hz)"
+photic_post_10Hz_Prel_gamma,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, gamma band (30-45 Hz) over 1-45 Hz"
+photic_post_10Hz_tar,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)",theta/alpha power ratio
+photic_post_10Hz_sfr,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","slow/fast ratio, (delta + theta)/(alpha + beta)"
+photic_post_10Hz_IAF,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","individual alpha frequency, spectral peak in 7-13 Hz"
+photic_post_10Hz_di,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)",driving index at the stimulation frequency
+photic_post_10Hz_h2,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)",driving index at the second harmonic
+photic_post_10Hz_h3,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)",driving index at the third harmonic
+photic_cent_10Hz_P_delta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, delta band (1-4 Hz)"
+photic_cent_10Hz_Prel_delta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, delta band (1-4 Hz) over 1-45 Hz"
+photic_cent_10Hz_P_theta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, theta band (4-8 Hz)"
+photic_cent_10Hz_Prel_theta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, theta band (4-8 Hz) over 1-45 Hz"
+photic_cent_10Hz_P_alpha,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, alpha band (8-13 Hz)"
+photic_cent_10Hz_Prel_alpha,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, alpha band (8-13 Hz) over 1-45 Hz"
+photic_cent_10Hz_P_beta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, beta band (13-30 Hz)"
+photic_cent_10Hz_Prel_beta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, beta band (13-30 Hz) over 1-45 Hz"
+photic_cent_10Hz_P_gamma,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, gamma band (30-45 Hz)"
+photic_cent_10Hz_Prel_gamma,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, gamma band (30-45 Hz) over 1-45 Hz"
+photic_cent_10Hz_tar,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)",theta/alpha power ratio
+photic_cent_10Hz_sfr,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","slow/fast ratio, (delta + theta)/(alpha + beta)"
+photic_cent_10Hz_IAF,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","individual alpha frequency, spectral peak in 7-13 Hz"
+photic_cent_10Hz_di,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)",driving index at the stimulation frequency
+photic_cent_10Hz_h2,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)",driving index at the second harmonic
+photic_cent_10Hz_h3,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)",driving index at the third harmonic
+photic_front_10Hz_P_delta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, delta band (1-4 Hz)"
+photic_front_10Hz_Prel_delta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, delta band (1-4 Hz) over 1-45 Hz"
+photic_front_10Hz_P_theta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, theta band (4-8 Hz)"
+photic_front_10Hz_Prel_theta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, theta band (4-8 Hz) over 1-45 Hz"
+photic_front_10Hz_P_alpha,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, alpha band (8-13 Hz)"
+photic_front_10Hz_Prel_alpha,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, alpha band (8-13 Hz) over 1-45 Hz"
+photic_front_10Hz_P_beta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, beta band (13-30 Hz)"
+photic_front_10Hz_Prel_beta,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, beta band (13-30 Hz) over 1-45 Hz"
+photic_front_10Hz_P_gamma,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, gamma band (30-45 Hz)"
+photic_front_10Hz_Prel_gamma,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, gamma band (30-45 Hz) over 1-45 Hz"
+photic_front_10Hz_tar,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)",theta/alpha power ratio
+photic_front_10Hz_sfr,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","slow/fast ratio, (delta + theta)/(alpha + beta)"
+photic_front_10Hz_IAF,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","individual alpha frequency, spectral peak in 7-13 Hz"
+photic_front_10Hz_di,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)",driving index at the stimulation frequency
+photic_front_10Hz_h2,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)",driving index at the second harmonic
+photic_front_10Hz_h3,"Photic stimulation at 10 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)",driving index at the third harmonic
+photic_post_15Hz_P_delta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, delta band (1-4 Hz)"
+photic_post_15Hz_Prel_delta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, delta band (1-4 Hz) over 1-45 Hz"
+photic_post_15Hz_P_theta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, theta band (4-8 Hz)"
+photic_post_15Hz_Prel_theta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, theta band (4-8 Hz) over 1-45 Hz"
+photic_post_15Hz_P_alpha,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, alpha band (8-13 Hz)"
+photic_post_15Hz_Prel_alpha,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, alpha band (8-13 Hz) over 1-45 Hz"
+photic_post_15Hz_P_beta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, beta band (13-30 Hz)"
+photic_post_15Hz_Prel_beta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, beta band (13-30 Hz) over 1-45 Hz"
+photic_post_15Hz_P_gamma,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, gamma band (30-45 Hz)"
+photic_post_15Hz_Prel_gamma,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, gamma band (30-45 Hz) over 1-45 Hz"
+photic_post_15Hz_tar,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)",theta/alpha power ratio
+photic_post_15Hz_sfr,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","slow/fast ratio, (delta + theta)/(alpha + beta)"
+photic_post_15Hz_IAF,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","individual alpha frequency, spectral peak in 7-13 Hz"
+photic_post_15Hz_di,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)",driving index at the stimulation frequency
+photic_post_15Hz_h2,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)",driving index at the second harmonic
+photic_cent_15Hz_P_delta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, delta band (1-4 Hz)"
+photic_cent_15Hz_Prel_delta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, delta band (1-4 Hz) over 1-45 Hz"
+photic_cent_15Hz_P_theta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, theta band (4-8 Hz)"
+photic_cent_15Hz_Prel_theta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, theta band (4-8 Hz) over 1-45 Hz"
+photic_cent_15Hz_P_alpha,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, alpha band (8-13 Hz)"
+photic_cent_15Hz_Prel_alpha,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, alpha band (8-13 Hz) over 1-45 Hz"
+photic_cent_15Hz_P_beta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, beta band (13-30 Hz)"
+photic_cent_15Hz_Prel_beta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, beta band (13-30 Hz) over 1-45 Hz"
+photic_cent_15Hz_P_gamma,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, gamma band (30-45 Hz)"
+photic_cent_15Hz_Prel_gamma,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, gamma band (30-45 Hz) over 1-45 Hz"
+photic_cent_15Hz_tar,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)",theta/alpha power ratio
+photic_cent_15Hz_sfr,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","slow/fast ratio, (delta + theta)/(alpha + beta)"
+photic_cent_15Hz_IAF,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","individual alpha frequency, spectral peak in 7-13 Hz"
+photic_cent_15Hz_di,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)",driving index at the stimulation frequency
+photic_cent_15Hz_h2,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)",driving index at the second harmonic
+photic_front_15Hz_P_delta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, delta band (1-4 Hz)"
+photic_front_15Hz_Prel_delta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, delta band (1-4 Hz) over 1-45 Hz"
+photic_front_15Hz_P_theta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, theta band (4-8 Hz)"
+photic_front_15Hz_Prel_theta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, theta band (4-8 Hz) over 1-45 Hz"
+photic_front_15Hz_P_alpha,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, alpha band (8-13 Hz)"
+photic_front_15Hz_Prel_alpha,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, alpha band (8-13 Hz) over 1-45 Hz"
+photic_front_15Hz_P_beta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, beta band (13-30 Hz)"
+photic_front_15Hz_Prel_beta,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, beta band (13-30 Hz) over 1-45 Hz"
+photic_front_15Hz_P_gamma,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, gamma band (30-45 Hz)"
+photic_front_15Hz_Prel_gamma,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, gamma band (30-45 Hz) over 1-45 Hz"
+photic_front_15Hz_tar,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)",theta/alpha power ratio
+photic_front_15Hz_sfr,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","slow/fast ratio, (delta + theta)/(alpha + beta)"
+photic_front_15Hz_IAF,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","individual alpha frequency, spectral peak in 7-13 Hz"
+photic_front_15Hz_di,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)",driving index at the stimulation frequency
+photic_front_15Hz_h2,"Photic stimulation at 15 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)",driving index at the second harmonic
+photic_post_20Hz_P_delta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, delta band (1-4 Hz)"
+photic_post_20Hz_Prel_delta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, delta band (1-4 Hz) over 1-45 Hz"
+photic_post_20Hz_P_theta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, theta band (4-8 Hz)"
+photic_post_20Hz_Prel_theta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, theta band (4-8 Hz) over 1-45 Hz"
+photic_post_20Hz_P_alpha,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, alpha band (8-13 Hz)"
+photic_post_20Hz_Prel_alpha,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, alpha band (8-13 Hz) over 1-45 Hz"
+photic_post_20Hz_P_beta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, beta band (13-30 Hz)"
+photic_post_20Hz_Prel_beta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, beta band (13-30 Hz) over 1-45 Hz"
+photic_post_20Hz_P_gamma,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","absolute power, gamma band (30-45 Hz)"
+photic_post_20Hz_Prel_gamma,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","relative power, gamma band (30-45 Hz) over 1-45 Hz"
+photic_post_20Hz_tar,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)",theta/alpha power ratio
+photic_post_20Hz_sfr,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","slow/fast ratio, (delta + theta)/(alpha + beta)"
+photic_post_20Hz_IAF,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)","individual alpha frequency, spectral peak in 7-13 Hz"
+photic_post_20Hz_di,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)",driving index at the stimulation frequency
+photic_post_20Hz_h2,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","posterior (O1, O2, P3, P4, Pz, P7, P8)",driving index at the second harmonic
+photic_cent_20Hz_P_delta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, delta band (1-4 Hz)"
+photic_cent_20Hz_Prel_delta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, delta band (1-4 Hz) over 1-45 Hz"
+photic_cent_20Hz_P_theta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, theta band (4-8 Hz)"
+photic_cent_20Hz_Prel_theta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, theta band (4-8 Hz) over 1-45 Hz"
+photic_cent_20Hz_P_alpha,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, alpha band (8-13 Hz)"
+photic_cent_20Hz_Prel_alpha,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, alpha band (8-13 Hz) over 1-45 Hz"
+photic_cent_20Hz_P_beta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, beta band (13-30 Hz)"
+photic_cent_20Hz_Prel_beta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, beta band (13-30 Hz) over 1-45 Hz"
+photic_cent_20Hz_P_gamma,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","absolute power, gamma band (30-45 Hz)"
+photic_cent_20Hz_Prel_gamma,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","relative power, gamma band (30-45 Hz) over 1-45 Hz"
+photic_cent_20Hz_tar,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)",theta/alpha power ratio
+photic_cent_20Hz_sfr,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","slow/fast ratio, (delta + theta)/(alpha + beta)"
+photic_cent_20Hz_IAF,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)","individual alpha frequency, spectral peak in 7-13 Hz"
+photic_cent_20Hz_di,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)",driving index at the stimulation frequency
+photic_cent_20Hz_h2,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","central (C3, C4, Cz)",driving index at the second harmonic
+photic_front_20Hz_P_delta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, delta band (1-4 Hz)"
+photic_front_20Hz_Prel_delta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, delta band (1-4 Hz) over 1-45 Hz"
+photic_front_20Hz_P_theta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, theta band (4-8 Hz)"
+photic_front_20Hz_Prel_theta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, theta band (4-8 Hz) over 1-45 Hz"
+photic_front_20Hz_P_alpha,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, alpha band (8-13 Hz)"
+photic_front_20Hz_Prel_alpha,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, alpha band (8-13 Hz) over 1-45 Hz"
+photic_front_20Hz_P_beta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, beta band (13-30 Hz)"
+photic_front_20Hz_Prel_beta,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, beta band (13-30 Hz) over 1-45 Hz"
+photic_front_20Hz_P_gamma,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","absolute power, gamma band (30-45 Hz)"
+photic_front_20Hz_Prel_gamma,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","relative power, gamma band (30-45 Hz) over 1-45 Hz"
+photic_front_20Hz_tar,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)",theta/alpha power ratio
+photic_front_20Hz_sfr,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","slow/fast ratio, (delta + theta)/(alpha + beta)"
+photic_front_20Hz_IAF,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)","individual alpha frequency, spectral peak in 7-13 Hz"
+photic_front_20Hz_di,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)",driving index at the stimulation frequency
+photic_front_20Hz_h2,"Photic stimulation at 20 Hz, eyes-closed segments (ds006036)","frontal (Fp1, Fp2, F3, F4, F7, F8, Fz)",driving index at the second harmonic

@@ -1,0 +1,4 @@
+estilo_kit.py is an unchanged copy of figuras/estilo_kit.py from the authors' research toolkit (kit-investigacion),
+last modified in commit 71391f1 (09-11-2026) and copied on 11-12-2026.
+SHA-256 4822e496c1381c00e7d48fc8447dfbebfb5c9ce87fa6ebc3753141ea82fd5ab5
+reanalysis/07_figuras.py loads it from this folder. It sets Arial, the colors and the export settings of the figures.

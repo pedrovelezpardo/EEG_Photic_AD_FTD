@@ -1,0 +1,799 @@
+
+
+========== 1. Muestra y calidad de los datos (ds006036, pipeline principal) 
+  group_label  n mujeres pct_mujeres edad_media edad_de edad_mediana edad_p25 edad_p75 mmse_media mmse_de mmse_mediana mmse_p25 mmse_p75 canales_malos_media canales_malos_de ica_quitados_media
+1          CN 29      11       37.93      67.90   5.401         67.0    64.00    71.00      30.00   0.000           30       30       30               1.379           1.2368              6.276
+2          AD 35      23       65.71      66.34   8.000         67.0    61.00    71.50      17.86   4.519           20       16       20               2.000           1.0290              7.314
+3         FTD 22       8       36.36      63.77   8.395         64.5    60.25    70.75      22.36   2.536           22       20       24               2.182           0.8528              7.773
+  ica_quitados_de duracion_min
+1           3.116        6.469
+2           3.315        4.836
+3           3.308        4.588
+
+	Kruskal-Wallis rank sum test
+
+data:  age by group_label
+Kruskal-Wallis chi-squared = 2.7, df = 2, p-value = 0.3
+
+
+	Pearson's Chi-squared test
+
+data:  table(fot$group_label, fot$sex)
+X-squared = 6.7, df = 2, p-value = 0.03
+
+Canales malos por grupo (Kruskal-Wallis): p = 0.02031 | componentes ICA quitados: p = 0.2391 
+Global: canales malos 1.837 +/- 1.105 | ICA quitados 7.081 +/- 3.266 
+Componentes conservados por la regla protectora: media 0.0814 | sujetos con al menos uno: 7 
+
+Épocas limpias de 2 s por bloque (región posterior)
+            name group_label con_datos mediana p25  p75 minimo maximo con_2_o_mas
+1  post_10Hz_nep          CN        29     2.0   2 3.00      2      7          29
+2  post_10Hz_nep          AD        32     2.0   2 2.25      1      7          29
+3  post_10Hz_nep         FTD        21     2.0   2 2.00      1      5          20
+4  post_15Hz_nep          CN        29     2.0   2 2.00      2      7          29
+5  post_15Hz_nep          AD        33     2.0   2 2.00      1      5          31
+6  post_15Hz_nep         FTD        20     2.0   2 2.00      1      9          19
+7  post_20Hz_nep          CN        28     2.0   2 2.00      2      5          28
+8  post_20Hz_nep          AD        34     2.0   2 2.00      1      4          33
+9  post_20Hz_nep         FTD        21     2.0   2 2.00      2      4          21
+10  post_5Hz_nep          CN        27     4.0   2 5.00      1      6          26
+11  post_5Hz_nep          AD        34     2.5   2 5.00      1      7          29
+12  post_5Hz_nep         FTD        20     2.0   2 5.00      1     10          18
+
+
+========== 2. Índice de arrastre por grupo y frecuencia 
+   freq_f group_label  n  media     de mediana   p25    p75 media_geom
+1       5          CN 27  4.554  3.372   3.758 2.188  6.320      3.370
+2       5          AD 34  4.024  4.165   2.687 1.186  5.105      2.297
+3       5         FTD 20  4.093  3.905   3.268 1.384  5.021      2.919
+4      10          CN 29 14.901 18.891   9.520 4.010 11.826      8.841
+5      10          AD 32  6.491  6.332   3.833 2.419  8.608      4.056
+6      10         FTD 21  6.618  7.629   4.119 1.386  7.719      3.727
+7      15          CN 29  5.387  4.148   3.798 2.438  6.716      4.015
+8      15          AD 33  7.064  6.017   5.332 3.788  8.460      5.173
+9      15         FTD 20  7.676 12.795   3.041 1.690  6.565      3.463
+10     20          CN 28  7.824  7.184   4.750 3.507 10.099      5.572
+11     20          AD 34  6.735  7.936   3.147 2.087  7.095      4.099
+12     20         FTD 21  6.627  6.568   3.600 2.525 10.458      4.087
+
+
+========== 3. Modelo mixto especificado: di ~ grupo * frecuencia + edad + sexo + épocas + (1 | sujeto) 
+Observaciones: 328 | sujetos: 85 
+Type III Analysis of Variance Table with Satterthwaite's method
+                   Sum Sq Mean Sq NumDF DenDF F value  Pr(>F)    
+group_label            87    43.7     2  80.6    0.86 0.42770    
+freq_f                909   302.8     3 240.7    5.95 0.00063 ***
+age                    10     9.9     1  81.0    0.19 0.66032    
+sex_M                  15    14.7     1  80.9    0.29 0.59301    
+nep                     4     4.5     1 302.6    0.09 0.76676    
+group_label:freq_f   1125   187.5     6 237.1    3.68 0.00161 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+                 modelo contraste freq estimacion      li     ls         p      p_BH
+1  LMM, escala original   AD - CN    5  -0.253420  -4.635  4.128 0.9093985 0.9093985
+2  LMM, escala original  FTD - CN    5  -0.247397  -5.212  4.717 0.9218912 0.9218912
+3  LMM, escala original   AD - CN   10  -8.302004 -12.659 -3.945 0.0002184 0.0008736
+4  LMM, escala original  FTD - CN   10  -8.196857 -13.049 -3.345 0.0010116 0.0040465
+5  LMM, escala original   AD - CN   15   1.832274  -2.498  6.162 0.4053881 0.8107762
+6  LMM, escala original  FTD - CN   15   2.439099  -2.459  7.337 0.3276575 0.6553150
+7  LMM, escala original   AD - CN   20  -0.730404  -5.063  3.603 0.7401516 0.9093985
+8  LMM, escala original  FTD - CN   20  -0.940742  -5.814  3.933 0.7041142 0.9218912
+9  LMM, escala original  AD - FTD    5  -0.006023  -4.776  4.764 0.9980178 0.9980178
+10 LMM, escala original  AD - FTD   10  -0.105148  -4.869  4.658 0.9653555 0.9980178
+11 LMM, escala original  AD - FTD   15  -0.606824  -5.407  4.194 0.8035909 0.9980178
+12 LMM, escala original  AD - FTD   20   0.210338  -4.502  4.922 0.9300066 0.9980178
+# Effect Size for ANOVA (Type III)
+
+Parameter          | Eta2 (partial) |       95% CI
+--------------------------------------------------
+group_label        |           0.02 | [0.00, 1.00]
+freq_f             |           0.07 | [0.02, 1.00]
+age                |       2.40e-03 | [0.00, 1.00]
+sex_M              |       3.55e-03 | [0.00, 1.00]
+nep                |       2.91e-04 | [0.00, 1.00]
+group_label:freq_f |           0.09 | [0.02, 1.00]
+
+- One-sided CIs: upper bound fixed at [1.00].
+Medias marginales a 10 Hz
+freq_f = 10:
+ group_label emmean    SE    df lower.CL upper.CL
+ CN          14.764 1.593 243.8   11.626   17.903
+ AD           6.462 1.510 253.2    3.488    9.437
+ FTD          6.568 1.877 244.8    2.871   10.264
+
+Results are averaged over the levels of: sex_M 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+
+
+========== 4. Supuestos del modelo especificado y de la escala logarítmica 
+
+ANOVA de tipo III del modelo en escala log
+Type III Analysis of Variance Table with Satterthwaite's method
+                   Sum Sq Mean Sq NumDF DenDF F value  Pr(>F)    
+group_label          2.00    1.00     2  79.3    1.64  0.1999    
+freq_f              14.97    4.99     3 238.5    8.22 3.2e-05 ***
+age                  0.00    0.00     1  79.7    0.00  0.9612    
+sex_M                0.20    0.20     1  79.6    0.32  0.5706    
+nep                  0.37    0.37     1 292.8    0.61  0.4365    
+group_label:freq_f  10.85    1.81     6 235.3    2.98  0.0081 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+                            modelo shapiro_W shapiro_p asimetria curtosis_exceso levene_p fligner_p  de_CN  de_AD de_FTD razon_de
+1              LMM escala original    0.7582 1.278e-21    3.0173        16.37512  0.05116   0.02223 8.2052 4.4678 6.3406    1.837
+2                   LMM escala log    0.9960 5.667e-01   -0.1797        -0.07767  0.21077   0.19731 0.6405 0.6931 0.7604    1.187
+3 interceptos aleatorios, original    0.7909 1.212e-09    1.8404         3.26294  0.65771   0.56198 4.3003 2.9629 3.4278    1.451
+4      interceptos aleatorios, log    0.9867 5.392e-01    0.1341        -0.53185  0.68772   0.60192 0.4455 0.5323 0.5337    1.198
+
+Razón de verosimilitudes, varianza residual por grupo, escala original 
+   Model df  AIC  BIC logLik   Test L.Ratio p-value
+h0     1 17 2289 2352  -1127                       
+h1     2 19 2254 2325  -1108 1 vs 2   38.88  <.0001
+Razones de DE residual estimadas (CN = 1):
+   CN   FTD 
+1.945 1.478 
+
+Razón de verosimilitudes, varianza residual por grupo, escala log 
+   Model df   AIC   BIC logLik   Test L.Ratio p-value
+h0     1 17 922.5 986.2 -444.2                       
+h1     2 19 924.0 995.1 -443.0 1 vs 2   2.522  0.2834
+Razones de DE residual estimadas (CN = 1):
+    CN    FTD 
+0.9189 1.1105 
+
+GLMM gamma con dispersión por grupo, residuos simulados (DHARMa): uniformidad p = 0.5543 | dispersión p = 0.02 | valores extremos p = 1 
+AIC (no comparable entre escalas sin corregir por el jacobiano): LMM original 2289 | LMM log + jacobiano 1849 | GLMM gamma 1817 
+
+
+========== 5. Contraste de grupos a 10 Hz con estimadores de varias escuelas 
+Warning in rq.fit.br(x, y, tau = tau, ...) : Solution may be nonunique
+Warning in rq.fit.br(x, y, tau = tau, ...) : Solution may be nonunique
+                                                                                              modelo contraste freq estimacion       li      ls         p      p_BH
+                                                                                LMM, escala original   AD - CN   10    -8.3020 -12.6594 -3.9446 0.0002184 0.0008736
+                                                                                LMM, escala original  FTD - CN   10    -8.1969 -13.0492 -3.3445 0.0010116 0.0040465
+                                                                                LMM, escala original  AD - FTD   10    -0.1051  -4.8686  4.6583 0.9653555 0.9980178
+                                                 LMM original con varianza por grupo (nlme varIdent)   AD - CN   10    -8.4171 -12.9152 -3.9190 0.0003637 0.0014547
+                                                 LMM original con varianza por grupo (nlme varIdent)  FTD - CN   10    -8.3300 -13.6314 -3.0287 0.0024626 0.0098505
+                                                 LMM original con varianza por grupo (nlme varIdent)  AD - FTD   10    -0.0871  -4.4315  4.2573 0.9682739 0.9860404
+                                        LMM original con EE robustos por sujeto (CR2, Satterthwaite)   AD - CN   10    -8.3020 -15.6302 -0.9738 0.0270969        NA
+                                        LMM original con EE robustos por sujeto (CR2, Satterthwaite)  FTD - CN   10    -8.1969 -15.9441 -0.4496 0.0386058        NA
+                                        LMM original con EE robustos por sujeto (CR2, Satterthwaite)  AD - FTD   10    -0.1051  -4.2170  4.0067 0.9591022        NA
+                                                        LMM escala log (razón de medias geométricas)   AD / CN   10     0.4608   0.2772  0.7661 0.0029779 0.0119117
+                                                        LMM escala log (razón de medias geométricas)  FTD / CN   10     0.4289   0.2435  0.7554 0.0035561 0.0142243
+                                                        LMM escala log (razón de medias geométricas)  AD / FTD   10     1.0745   0.6165  1.8729 0.7989985 0.9596720
+                                                               LMM escala log con varianza por grupo   AD / CN   10     0.4592   0.2787  0.7567 0.0026625 0.0106500
+                                                               LMM escala log con varianza por grupo  FTD / CN   10     0.4274   0.2387  0.7651 0.0047497 0.0189990
+                                                               LMM escala log con varianza por grupo  AD / FTD   10     1.0744   0.5997  1.9250 0.8071255 0.9653696
+                                      GLMM gamma, enlace log, dispersión por grupo (razón de medias)   AD / CN   10     0.4768   0.2974  0.7643 0.0020979 0.0083916
+                                      GLMM gamma, enlace log, dispersión por grupo (razón de medias)  FTD / CN   10     0.4966   0.2855  0.8639 0.0132119 0.0528474
+                                      GLMM gamma, enlace log, dispersión por grupo (razón de medias)  AD / FTD   10     0.9600   0.5515  1.6710 0.8852724 0.8852724
+                                             Regresión de la mediana (cuantil 0,5, EE por bootstrap)   AD - CN   10    -5.7588 -10.1638 -1.3538 0.0123740        NA
+                                             Regresión de la mediana (cuantil 0,5, EE por bootstrap)  FTD - CN   10    -4.9280  -9.5398 -0.3161 0.0395641        NA
+                                             Regresión de la mediana (cuantil 0,5, EE por bootstrap)  AD - FTD   10    -0.8309  -5.0552  3.3935 0.7009451        NA
+                   Permutación de Freedman-Lane, OLS a 10 Hz, escala original (10 000 permutaciones)   AD - CN   10         NA       NA      NA 0.0172983        NA
+                   Permutación de Freedman-Lane, OLS a 10 Hz, escala original (10 000 permutaciones)  FTD - CN   10         NA       NA      NA 0.0379962        NA
+                   Permutación de Freedman-Lane, OLS a 10 Hz, escala original (10 000 permutaciones)  AD - FTD   10         NA       NA      NA 0.9575042        NA
+                        Permutación de Freedman-Lane, OLS a 10 Hz, escala log (10 000 permutaciones)   AD - CN   10         NA       NA      NA 0.0146985        NA
+                        Permutación de Freedman-Lane, OLS a 10 Hz, escala log (10 000 permutaciones)  FTD - CN   10         NA       NA      NA 0.0079992        NA
+                        Permutación de Freedman-Lane, OLS a 10 Hz, escala log (10 000 permutaciones)  AD - FTD   10         NA       NA      NA 0.7283272        NA
+ Rangos: Kruskal-Wallis H = 9.06, p = 0.0108; Mann-Whitney con Hodges-Lehmann, p con Bonferroni (x3)   AD - CN   10    -2.9350  -7.1856 -0.8244 0.0286010        NA
+ Rangos: Kruskal-Wallis H = 9.06, p = 0.0108; Mann-Whitney con Hodges-Lehmann, p con Bonferroni (x3)  FTD - CN   10    -3.3061  -7.7985 -1.0618 0.0356108        NA
+ Rangos: Kruskal-Wallis H = 9.06, p = 0.0108; Mann-Whitney con Hodges-Lehmann, p con Bonferroni (x3)  AD - FTD   10     0.3500  -1.7858  2.4303 1.0000000        NA
+
+Contrastes del LMM en escala log en las cuatro frecuencias (razones):
+                                       modelo contraste freq estimacion     li     ls        p    p_BH
+ LMM escala log (razón de medias geométricas)   AD / CN    5     0.7015 0.4210 1.1691 0.172727 0.30526
+ LMM escala log (razón de medias geométricas)  FTD / CN    5     0.8855 0.4968 1.5783 0.678850 0.67885
+ LMM escala log (razón de medias geométricas)   AD / CN   10     0.4608 0.2772 0.7661 0.002978 0.01191
+ LMM escala log (razón de medias geométricas)  FTD / CN   10     0.4289 0.2435 0.7554 0.003556 0.01422
+ LMM escala log (razón de medias geométricas)   AD / CN   15     1.3267 0.8003 2.1992 0.271502 0.30526
+ LMM escala log (razón de medias geométricas)  FTD / CN   15     0.8619 0.4870 1.5256 0.608583 0.67885
+ LMM escala log (razón de medias geométricas)   AD / CN   20     0.7682 0.4633 1.2738 0.305262 0.30526
+ LMM escala log (razón de medias geométricas)  FTD / CN   20     0.7575 0.4291 1.3371 0.336436 0.67287
+ LMM escala log (razón de medias geométricas)  AD / FTD    5     0.7922 0.4542 1.3818 0.410121 0.82024
+ LMM escala log (razón de medias geométricas)  AD / FTD   10     1.0745 0.6165 1.8729 0.798998 0.95967
+ LMM escala log (razón de medias geométricas)  AD / FTD   15     1.5392 0.8796 2.6934 0.130208 0.52083
+ LMM escala log (razón de medias geométricas)  AD / FTD   20     1.0142 0.5851 1.7582 0.959672 0.95967
+
+Contrastes del GLMM gamma en las cuatro frecuencias (razones):
+                                                         modelo contraste freq estimacion     li     ls        p     p_BH
+ GLMM gamma, enlace log, dispersión por grupo (razón de medias)   AD / CN    5     0.7626 0.4748 1.2249 0.262353 0.364651
+ GLMM gamma, enlace log, dispersión por grupo (razón de medias)  FTD / CN    5     0.8928 0.5096 1.5642 0.691941 0.736342
+ GLMM gamma, enlace log, dispersión por grupo (razón de medias)   AD / CN   10     0.4768 0.2974 0.7643 0.002098 0.008392
+ GLMM gamma, enlace log, dispersión por grupo (razón de medias)  FTD / CN   10     0.4966 0.2855 0.8639 0.013212 0.052847
+ GLMM gamma, enlace log, dispersión por grupo (razón de medias)   AD / CN   15     1.2812 0.8029 2.0442 0.298641 0.364651
+ GLMM gamma, enlace log, dispersión por grupo (razón de medias)  FTD / CN   15     1.1004 0.6304 1.9210 0.736342 0.736342
+ GLMM gamma, enlace log, dispersión por grupo (razón de medias)   AD / CN   20     0.8052 0.5040 1.2864 0.364651 0.364651
+ GLMM gamma, enlace log, dispersión por grupo (razón de medias)  FTD / CN   20     0.8428 0.4853 1.4634 0.543460 0.736342
+ GLMM gamma, enlace log, dispersión por grupo (razón de medias)  AD / FTD    5     0.8541 0.4900 1.4889 0.578183 0.885272
+ GLMM gamma, enlace log, dispersión por grupo (razón de medias)  AD / FTD   10     0.9600 0.5515 1.6710 0.885272 0.885272
+ GLMM gamma, enlace log, dispersión por grupo (razón de medias)  AD / FTD   15     1.1642 0.6629 2.0448 0.596690 0.885272
+ GLMM gamma, enlace log, dispersión por grupo (razón de medias)  AD / FTD   20     0.9554 0.5536 1.6488 0.869780 0.885272
+Analysis of Deviance Table (Type III Wald chisquare tests)
+
+Response: di
+                   Chisq Df Pr(>Chisq)    
+(Intercept)         1.97  1      0.160    
+group_label         1.27  2      0.531    
+freq_f             36.63  3    5.5e-08 ***
+age                 0.16  1      0.690    
+sex_M               0.08  1      0.771    
+nep                 0.01  1      0.918    
+group_label:freq_f 18.11  6      0.006 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Type III Analysis of Variance Table with Satterthwaite's method
+                   Sum Sq Mean Sq NumDF DenDF F value  Pr(>F)    
+group_label          2.00    1.00     2  79.3    1.64  0.1999    
+freq_f              14.97    4.99     3 238.5    8.22 3.2e-05 ***
+age                  0.00    0.00     1  79.7    0.00  0.9612    
+sex_M                0.20    0.20     1  79.6    0.32  0.5706    
+nep                  0.37    0.37     1 292.8    0.61  0.4365    
+group_label:freq_f  10.85    1.81     6 235.3    2.98  0.0081 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+========== 6. Sensibilidades del contraste a 10 Hz (LMM en escala original y en escala log) 
+Criterios de retención del protocolo: sujetos con índice que fallan en 2 o más frecuencias: 7 de 85 
+Derivados de los autores: tiempo quitado por el ASR, mediana 5 % del registro; desfase máximo de los marcadores 0.001 s
+                                                                                                   modelo contraste freq estimacion       li       ls         p      p_BH n_sujetos
+                                                                                       (0) Principal [di]   AD - CN   10  -8.302004 -12.6594 -3.94463 2.184e-04 0.0008736        85
+                                                                                       (0) Principal [di]  FTD - CN   10  -8.196857 -13.0492 -3.34452 1.012e-03 0.0040465        85
+                                                                                       (0) Principal [di]  AD - FTD   10  -0.105148  -4.8686  4.65829 9.654e-01 0.9980178        85
+                                                                                  (0) Principal [log(di)]   AD / CN   10   0.460826   0.2772  0.76610 2.978e-03 0.0119117        85
+                                                                                  (0) Principal [log(di)]  FTD / CN   10   0.428868   0.2435  0.75542 3.556e-03 0.0142243        85
+                                                                                  (0) Principal [log(di)]  AD / FTD   10   1.074515   0.6165  1.87288 7.990e-01 0.9596720        85
+                                                                       (i) sin EA menores de 55 años [di]   AD - CN   10  -8.841457 -13.0900 -4.59295 5.620e-05 0.0002248        83
+                                                                       (i) sin EA menores de 55 años [di]  FTD - CN   10  -7.755433 -12.4238 -3.08710 1.219e-03 0.0048767        83
+                                                                       (i) sin EA menores de 55 años [di]  AD - FTD   10  -1.086024  -5.7460  3.57391 6.466e-01 0.8621618        83
+                                                                  (i) sin EA menores de 55 años [log(di)]   AD / CN   10   0.430107   0.2594  0.71316 1.173e-03 0.0046932        83
+                                                                  (i) sin EA menores de 55 años [log(di)]  FTD / CN   10   0.447745   0.2568  0.78066 4.809e-03 0.0192375        83
+                                                                  (i) sin EA menores de 55 años [log(di)]  AD / FTD   10   0.960606   0.5514  1.67335 8.866e-01 0.8866415        83
+                                                                     (ii) sin DFT menores de 55 años [di]   AD - CN   10  -8.366506 -12.7729 -3.96010 2.302e-04 0.0009208        83
+                                                                     (ii) sin DFT menores de 55 años [di]  FTD - CN   10  -7.765147 -12.7863 -2.74404 2.574e-03 0.0102948        83
+                                                                     (ii) sin DFT menores de 55 años [di]  AD - FTD   10  -0.601359  -5.5581  4.35538 8.113e-01 0.9748286        83
+                                                                (ii) sin DFT menores de 55 años [log(di)]   AD / CN   10   0.453416   0.2729  0.75332 2.416e-03 0.0096641        83
+                                                                (ii) sin DFT menores de 55 años [log(di)]  FTD / CN   10   0.475383   0.2667  0.84742 1.194e-02 0.0477781        83
+                                                                (ii) sin DFT menores de 55 años [log(di)]  AD / FTD   10   0.953790   0.5389  1.68805 8.704e-01 0.9133900        83
+                                                                          (iii) sin EA con MMSE < 10 [di]   AD - CN   10  -8.241272 -12.7802 -3.70234 4.215e-04 0.0016860        82
+                                                                          (iii) sin EA con MMSE < 10 [di]  FTD - CN   10  -8.245565 -13.1897 -3.30143 1.173e-03 0.0046913        82
+                                                                          (iii) sin EA con MMSE < 10 [di]  AD - FTD   10   0.004293  -4.9471  4.95568 9.986e-01 0.9986387        82
+                                                                     (iii) sin EA con MMSE < 10 [log(di)]   AD / CN   10   0.446553   0.2636  0.75652 2.891e-03 0.0115654        82
+                                                                     (iii) sin EA con MMSE < 10 [log(di)]  FTD / CN   10   0.425819   0.2397  0.75637 3.775e-03 0.0151002        82
+                                                                     (iii) sin EA con MMSE < 10 [log(di)]  AD / FTD   10   1.048690   0.5901  1.86381 8.707e-01 0.9817519        82
+                                                                                   (iv) solo hombres [di]   AD - CN   10  -7.045155 -14.1244  0.03409 5.110e-02 0.2043870        43
+                                                                                   (iv) solo hombres [di]  FTD - CN   10  -8.826039 -15.6263 -2.02583 1.139e-02 0.0455515        43
+                                                                                   (iv) solo hombres [di]  AD - FTD   10   1.780884  -5.7992  9.36101 6.428e-01 0.9296547        43
+                                                                              (iv) solo hombres [log(di)]   AD / CN   10   0.655488   0.3063  1.40267 2.730e-01 0.7172461        43
+                                                                              (iv) solo hombres [log(di)]  FTD / CN   10   0.400017   0.1914  0.83603 1.544e-02 0.0617739        43
+                                                                              (iv) solo hombres [log(di)]  AD / FTD   10   1.638652   0.7235  3.71161 2.333e-01 0.4690180        43
+                                                                                    (v) solo mujeres [di]   AD - CN   10  -9.053985 -14.7511 -3.35691 2.110e-03 0.0084406        42
+                                                                                    (v) solo mujeres [di]  FTD - CN   10  -7.133744 -14.3133  0.04584 5.145e-02 0.2058166        42
+                                                                                    (v) solo mujeres [di]  AD - FTD   10  -1.920241  -8.2543  4.41386 5.492e-01 0.8443720        42
+                                                                               (v) solo mujeres [log(di)]   AD / CN   10   0.365834   0.1789  0.74806 6.255e-03 0.0250209        42
+                                                                               (v) solo mujeres [log(di)]  FTD / CN   10   0.485141   0.1971  1.19409 1.144e-01 0.2288798        42
+                                                                               (v) solo mujeres [log(di)]  AD / FTD   10   0.754077   0.3402  1.67126 4.839e-01 0.9678084        42
+                                                                 (vi) 3 o menos canales interpolados [di]   AD - CN   10  -8.225683 -12.8481 -3.60329 5.463e-04 0.0021853        80
+                                                                 (vi) 3 o menos canales interpolados [di]  FTD - CN   10  -7.988935 -13.1182 -2.85965 2.408e-03 0.0096303        80
+                                                                 (vi) 3 o menos canales interpolados [di]  AD - FTD   10  -0.236748  -5.2511  4.77761 9.260e-01 0.9497415        80
+                                                            (vi) 3 o menos canales interpolados [log(di)]   AD / CN   10   0.474416   0.2786  0.80779 6.267e-03 0.0250699        80
+                                                            (vi) 3 o menos canales interpolados [log(di)]  FTD / CN   10   0.451980   0.2503  0.81603 8.686e-03 0.0347450        80
+                                                            (vi) 3 o menos canales interpolados [log(di)]  AD / FTD   10   1.049640   0.5894  1.86940 8.687e-01 0.9511647        80
+                                                           (vii) 10 o menos componentes ICA quitados [di]   AD - CN   10  -6.623821 -10.9265 -2.32119 2.710e-03 0.0108387        74
+                                                           (vii) 10 o menos componentes ICA quitados [di]  FTD - CN   10  -8.624814 -13.4264 -3.82322 4.886e-04 0.0019542        74
+                                                           (vii) 10 o menos componentes ICA quitados [di]  AD - FTD   10   2.000993  -2.6817  6.68368 4.006e-01 0.8396445        74
+                                                      (vii) 10 o menos componentes ICA quitados [log(di)]   AD / CN   10   0.491509   0.2911  0.82985 8.131e-03 0.0325249        74
+                                                      (vii) 10 o menos componentes ICA quitados [log(di)]  FTD / CN   10   0.412192   0.2300  0.73863 3.087e-03 0.0123500        74
+                                                      (vii) 10 o menos componentes ICA quitados [log(di)]  AD / FTD   10   1.192426   0.6750  2.10653 5.426e-01 0.7234455        74
+                                             (viii) pipeline minimo, mismos sujetos que el principal [di]   AD - CN   10  -5.663265  -9.2311 -2.09544 1.963e-03 0.0078520        85
+                                             (viii) pipeline minimo, mismos sujetos que el principal [di]  FTD - CN   10  -5.753705  -9.7384 -1.76901 4.800e-03 0.0192004        85
+                                             (viii) pipeline minimo, mismos sujetos que el principal [di]  AD - FTD   10   0.090440  -3.7589  3.93974 9.631e-01 0.9631496        85
+                                        (viii) pipeline minimo, mismos sujetos que el principal [log(di)]   AD / CN   10   0.535028   0.3378  0.84745 7.864e-03 0.0314554        85
+                                        (viii) pipeline minimo, mismos sujetos que el principal [log(di)]  FTD / CN   10   0.533146   0.3190  0.89092 1.654e-02 0.0661426        85
+                                        (viii) pipeline minimo, mismos sujetos que el principal [log(di)]  AD / FTD   10   1.003530   0.6110  1.64837 9.889e-01 0.9888579        85
+                                                 (viii) pipeline minimo, todos los sujetos con datos [di]   AD - CN   10  -5.663265  -9.2311 -2.09544 1.963e-03 0.0078520        85
+                                                 (viii) pipeline minimo, todos los sujetos con datos [di]  FTD - CN   10  -5.753705  -9.7384 -1.76901 4.800e-03 0.0192004        85
+                                                 (viii) pipeline minimo, todos los sujetos con datos [di]  AD - FTD   10   0.090440  -3.7589  3.93974 9.631e-01 0.9631496        85
+                                            (viii) pipeline minimo, todos los sujetos con datos [log(di)]   AD / CN   10   0.535028   0.3378  0.84745 7.864e-03 0.0314554        85
+                                            (viii) pipeline minimo, todos los sujetos con datos [log(di)]  FTD / CN   10   0.533146   0.3190  0.89092 1.654e-02 0.0661426        85
+                                            (viii) pipeline minimo, todos los sujetos con datos [log(di)]  AD / FTD   10   1.003530   0.6110  1.64837 9.889e-01 0.9888579        85
+                                      (viii) pipeline ica_sin_regla, mismos sujetos que el principal [di]   AD - CN   10  -8.622385 -13.1213 -4.12348 2.006e-04 0.0008024        85
+                                      (viii) pipeline ica_sin_regla, mismos sujetos que el principal [di]  FTD - CN   10  -8.576734 -13.6126 -3.54090 9.198e-04 0.0036790        85
+                                      (viii) pipeline ica_sin_regla, mismos sujetos que el principal [di]  AD - FTD   10  -0.045651  -4.9640  4.87269 9.854e-01 0.9895871        85
+                                 (viii) pipeline ica_sin_regla, mismos sujetos que el principal [log(di)]   AD / CN   10   0.473557   0.2855  0.78550 3.972e-03 0.0158879        85
+                                 (viii) pipeline ica_sin_regla, mismos sujetos que el principal [log(di)]  FTD / CN   10   0.422937   0.2401  0.74511 3.060e-03 0.0122416        85
+                                 (viii) pipeline ica_sin_regla, mismos sujetos que el principal [log(di)]  AD / FTD   10   1.119687   0.6440  1.94687 6.875e-01 0.9100613        85
+                                          (viii) pipeline ica_sin_regla, todos los sujetos con datos [di]   AD - CN   10  -8.622385 -13.1213 -4.12348 2.006e-04 0.0008024        85
+                                          (viii) pipeline ica_sin_regla, todos los sujetos con datos [di]  FTD - CN   10  -8.576734 -13.6126 -3.54090 9.198e-04 0.0036790        85
+                                          (viii) pipeline ica_sin_regla, todos los sujetos con datos [di]  AD - FTD   10  -0.045651  -4.9640  4.87269 9.854e-01 0.9895871        85
+                                     (viii) pipeline ica_sin_regla, todos los sujetos con datos [log(di)]   AD / CN   10   0.473557   0.2855  0.78550 3.972e-03 0.0158879        85
+                                     (viii) pipeline ica_sin_regla, todos los sujetos con datos [log(di)]  FTD / CN   10   0.422937   0.2401  0.74511 3.060e-03 0.0122416        85
+                                     (viii) pipeline ica_sin_regla, todos los sujetos con datos [log(di)]  AD / FTD   10   1.119687   0.6440  1.94687 6.875e-01 0.9100613        85
+                                                        (ix) sin el número de épocas como covariable [di]   AD - CN   10  -8.276910 -12.6237 -3.93015 2.201e-04 0.0008805        85
+                                                        (ix) sin el número de épocas como covariable [di]  FTD - CN   10  -8.141394 -12.9715 -3.31132 1.037e-03 0.0041487        85
+                                                        (ix) sin el número de épocas como covariable [di]  AD - FTD   10  -0.135516  -4.8864  4.61538 9.552e-01 0.9997874        85
+                                                   (ix) sin el número de épocas como covariable [log(di)]   AD / CN   10   0.457388   0.2750  0.76064 2.734e-03 0.0109358        85
+                                                   (ix) sin el número de épocas como covariable [log(di)]  FTD / CN   10   0.421993   0.2398  0.74277 2.947e-03 0.0117885        85
+                                                   (ix) sin el número de épocas como covariable [log(di)]  AD / FTD   10   1.083876   0.6217  1.88967 7.755e-01 0.9512265        85
+                     (ix b) covariable del primer análisis: total de épocas limpias del participante [di]   AD - CN   10  -8.029101 -12.3976 -3.66060 3.586e-04 0.0014342        85
+                     (ix b) covariable del primer análisis: total de épocas limpias del participante [di]  FTD - CN   10  -7.911655 -12.7579 -3.06544 1.478e-03 0.0059131        85
+                     (ix b) covariable del primer análisis: total de épocas limpias del participante [di]  AD - FTD   10  -0.117446  -4.8665  4.63162 9.612e-01 0.9611886        85
+                (ix b) covariable del primer análisis: total de épocas limpias del participante [log(di)]   AD / CN   10   0.486614   0.2934  0.80708 5.478e-03 0.0219117        85
+                (ix b) covariable del primer análisis: total de épocas limpias del participante [log(di)]  FTD / CN   10   0.445676   0.2543  0.78110 4.961e-03 0.0198460        85
+                (ix b) covariable del primer análisis: total de épocas limpias del participante [log(di)]  AD / FTD   10   1.091857   0.6303  1.89146 7.529e-01 0.9147319        85
+                                                          (x) log(1 + DI) y winsorización 5/95 [di_log1p]   AD - CN   10  -0.618554  -1.0084 -0.22868 2.013e-03 0.0080500        85
+                                                          (x) log(1 + DI) y winsorización 5/95 [di_log1p]  FTD - CN   10  -0.670420  -1.1047 -0.23617 2.638e-03 0.0105539        85
+                                                          (x) log(1 + DI) y winsorización 5/95 [di_log1p]  AD - FTD   10   0.051866  -0.3743  0.47802 8.106e-01 0.9493543        85
+                                                            (x) log(1 + DI) y winsorización 5/95 [di_win]   AD - CN   10  -4.246709  -7.1837 -1.30975 4.789e-03 0.0191553        85
+                                                            (x) log(1 + DI) y winsorización 5/95 [di_win]  FTD - CN   10  -4.171159  -7.4420 -0.90029 1.268e-02 0.0507036        85
+                                                            (x) log(1 + DI) y winsorización 5/95 [di_win]  AD - FTD   10  -0.075550  -3.2860  3.13486 9.631e-01 0.9816102        85
+                                              (xi) sin DFT menores de 50 años (umbral del protocolo) [di]   AD - CN   10  -8.306391 -12.6898 -3.92298 2.362e-04 0.0009447        84
+                                              (xi) sin DFT menores de 50 años (umbral del protocolo) [di]  FTD - CN   10  -7.985104 -12.9196 -3.05064 1.623e-03 0.0064913        84
+                                              (xi) sin DFT menores de 50 años (umbral del protocolo) [di]  AD - FTD   10  -0.321288  -5.1695  4.52691 8.963e-01 0.9902765        84
+                                         (xi) sin DFT menores de 50 años (umbral del protocolo) [log(di)]   AD / CN   10   0.460915   0.2767  0.76774 3.098e-03 0.0123911        84
+                                         (xi) sin DFT menores de 50 años (umbral del protocolo) [log(di)]  FTD / CN   10   0.452199   0.2547  0.80295 6.974e-03 0.0278966        84
+                                         (xi) sin DFT menores de 50 años (umbral del protocolo) [log(di)]  AD / FTD   10   1.019274   0.5799  1.79162 9.469e-01 0.9468700        84
+                            (xii) solo sujetos con índice en las cuatro frecuencias (protocolo, 8.9) [di]   AD - CN   10  -9.179882 -13.7319 -4.62789 9.529e-05 0.0003811        78
+                            (xii) solo sujetos con índice en las cuatro frecuencias (protocolo, 8.9) [di]  FTD - CN   10  -9.049994 -14.1700 -3.93001 5.951e-04 0.0023802        78
+                            (xii) solo sujetos con índice en las cuatro frecuencias (protocolo, 8.9) [di]  AD - FTD   10  -0.129888  -5.0324  4.77265 9.584e-01 0.9584089        78
+                       (xii) solo sujetos con índice en las cuatro frecuencias (protocolo, 8.9) [log(di)]   AD / CN   10   0.447127   0.2645  0.75577 2.823e-03 0.0112937        78
+                       (xii) solo sujetos con índice en las cuatro frecuencias (protocolo, 8.9) [log(di)]  FTD / CN   10   0.418612   0.2320  0.75523 4.022e-03 0.0160896        78
+                       (xii) solo sujetos con índice en las cuatro frecuencias (protocolo, 8.9) [log(di)]  AD / FTD   10   1.068118   0.6069  1.87970 8.184e-01 0.8184017        78
+      (xiii) retención del protocolo: 4 s y 60 % de épocas por frecuencia, fuera si falla en 2 o más [di]   AD - CN   10  -8.138346 -12.7717 -3.50499 6.475e-04 0.0025900        78
+      (xiii) retención del protocolo: 4 s y 60 % de épocas por frecuencia, fuera si falla en 2 o más [di]  FTD - CN   10  -7.854193 -12.9503 -2.75805 2.677e-03 0.0107073        78
+      (xiii) retención del protocolo: 4 s y 60 % de épocas por frecuencia, fuera si falla en 2 o más [di]  AD - FTD   10  -0.284153  -5.3913  4.82303 9.128e-01 0.9443545        78
+ (xiii) retención del protocolo: 4 s y 60 % de épocas por frecuencia, fuera si falla en 2 o más [log(di)]   AD / CN   10   0.476521   0.2839  0.79971 5.258e-03 0.0210310        78
+ (xiii) retención del protocolo: 4 s y 60 % de épocas por frecuencia, fuera si falla en 2 o más [log(di)]  FTD / CN   10   0.456527   0.2585  0.80610 7.132e-03 0.0285279        78
+ (xiii) retención del protocolo: 4 s y 60 % de épocas por frecuencia, fuera si falla en 2 o más [log(di)]  AD / FTD   10   1.043797   0.5902  1.84600 8.822e-01 0.9336157        78
+                                                                  (xiv) protocolo, variante epoca_1s [di]   AD - CN   10  -0.804463  -1.4764 -0.13254 1.920e-02 0.0767823        85
+                                                                  (xiv) protocolo, variante epoca_1s [di]  FTD - CN   10  -0.727024  -1.4760  0.02192 5.702e-02 0.2280958        85
+                                                                  (xiv) protocolo, variante epoca_1s [di]  AD - FTD   10  -0.077439  -0.8120  0.65712 8.355e-01 0.8837658        85
+                                                             (xiv) protocolo, variante epoca_1s [log(di)]   AD / CN   10   0.736640   0.5535  0.98044 3.627e-02 0.1450743        85
+                                                             (xiv) protocolo, variante epoca_1s [log(di)]  FTD / CN   10   0.751781   0.5466  1.03394 7.902e-02 0.3160818        85
+                                                             (xiv) protocolo, variante epoca_1s [log(di)]  AD / FTD   10   0.979859   0.7168  1.33938 8.980e-01 0.8979834        85
+                                                                  (xiv) protocolo, variante epoca_4s [di]   AD - CN   10 -11.746066 -19.5289 -3.96324 3.231e-03 0.0129220        84
+                                                                  (xiv) protocolo, variante epoca_4s [di]  FTD - CN   10  -7.212327 -15.7242  1.29958 9.644e-02 0.3857501        84
+                                                                  (xiv) protocolo, variante epoca_4s [di]  AD - FTD   10  -4.533739 -13.1195  4.05203 2.995e-01 0.3992845        84
+                                                             (xiv) protocolo, variante epoca_4s [log(di)]   AD / CN   10   0.535961   0.2987  0.96164 3.662e-02 0.0732475        84
+                                                             (xiv) protocolo, variante epoca_4s [log(di)]  FTD / CN   10   0.557563   0.2939  1.05784 7.360e-02 0.2328093        84
+                                                             (xiv) protocolo, variante epoca_4s [log(di)]  AD / FTD   10   0.961256   0.5047  1.83095 9.039e-01 0.9039433        84
+                                                              (xiv) protocolo, variante ref_promedio [di]   AD - CN   10  -8.014797 -12.5668 -3.46275 6.248e-04 0.0024990        85
+                                                              (xiv) protocolo, variante ref_promedio [di]  FTD - CN   10  -7.635974 -12.7291 -2.54282 3.465e-03 0.0138619        85
+                                                              (xiv) protocolo, variante ref_promedio [di]  AD - FTD   10  -0.378823  -5.3539  4.59621 8.809e-01 0.9885111        85
+                                                         (xiv) protocolo, variante ref_promedio [log(di)]   AD / CN   10   0.504134   0.3129  0.81213 5.082e-03 0.0203294        85
+                                                         (xiv) protocolo, variante ref_promedio [log(di)]  FTD / CN   10   0.495108   0.2904  0.84407 1.005e-02 0.0401905        85
+                                                         (xiv) protocolo, variante ref_promedio [log(di)]  AD / FTD   10   1.018230   0.6047  1.71459 9.456e-01 0.9455779        85
+                                                                (xiv) protocolo, variante umbral_200 [di]   AD - CN   10  -8.300494 -12.6519 -3.94910 2.147e-04 0.0008588        85
+                                                                (xiv) protocolo, variante umbral_200 [di]  FTD - CN   10  -8.201048 -13.0456 -3.35651 9.873e-04 0.0039492        85
+                                                                (xiv) protocolo, variante umbral_200 [di]  AD - FTD   10  -0.099445  -4.8554  4.65651 9.672e-01 0.9852437        85
+                                                           (xiv) protocolo, variante umbral_200 [log(di)]   AD / CN   10   0.461214   0.2776  0.76626 2.973e-03 0.0118916        85
+                                                           (xiv) protocolo, variante umbral_200 [log(di)]  FTD / CN   10   0.427301   0.2428  0.75204 3.372e-03 0.0134861        85
+                                                           (xiv) protocolo, variante umbral_200 [log(di)]  AD / FTD   10   1.079366   0.6197  1.87985 7.864e-01 0.9305484        85
+                                                                (xiv) protocolo, variante ojos_ambos [di]   AD - CN   10  -6.331222  -9.9881 -2.67438 7.621e-04 0.0030483        85
+                                                                (xiv) protocolo, variante ojos_ambos [di]  FTD - CN   10  -4.704087  -8.7662 -0.64200 2.342e-02 0.0936651        85
+                                                                (xiv) protocolo, variante ojos_ambos [di]  AD - FTD   10  -1.627136  -5.6159  2.36161 4.224e-01 0.9137103        85
+                                                           (xiv) protocolo, variante ojos_ambos [log(di)]   AD / CN   10   0.513986   0.3271  0.80776 4.115e-03 0.0164602        85
+                                                           (xiv) protocolo, variante ojos_ambos [log(di)]  FTD / CN   10   0.503956   0.3049  0.83295 7.777e-03 0.0311085        85
+                                                           (xiv) protocolo, variante ojos_ambos [log(di)]  AD / FTD   10   1.019902   0.6229  1.67006 9.373e-01 0.9372623        85
+                                                         (xiv) protocolo, variante rechazo_protocolo [di]   AD - CN   10  -7.054898 -11.4887 -2.62110 1.935e-03 0.0077386        85
+                                                         (xiv) protocolo, variante rechazo_protocolo [di]  FTD - CN   10  -7.944319 -12.8784 -3.01027 1.711e-03 0.0068452        85
+                                                         (xiv) protocolo, variante rechazo_protocolo [di]  AD - FTD   10   0.889421  -3.9453  5.72417 7.174e-01 0.9856589        85
+                                                    (xiv) protocolo, variante rechazo_protocolo [log(di)]   AD / CN   10   0.516781   0.3059  0.87305 1.386e-02 0.0554581        85
+                                                    (xiv) protocolo, variante rechazo_protocolo [log(di)]  FTD / CN   10   0.449707   0.2509  0.80616 7.525e-03 0.0300988        85
+                                                    (xiv) protocolo, variante rechazo_protocolo [log(di)]  AD / FTD   10   1.149149   0.6487  2.03581 6.322e-01 0.7366818        85
+                                      (xv) derivados de los autores, mismos sujetos que el principal [di]   AD - CN   10  -7.270918 -12.5136 -2.02821 6.772e-03 0.0270897        84
+                                      (xv) derivados de los autores, mismos sujetos que el principal [di]  FTD - CN   10  -2.154546  -7.7812  3.47215 4.513e-01 0.8659796        84
+                                      (xv) derivados de los autores, mismos sujetos que el principal [di]  AD - FTD   10  -5.116372 -10.6310  0.39822 6.884e-02 0.2753479        84
+                                 (xv) derivados de los autores, mismos sujetos que el principal [log(di)]   AD / CN   10   0.497223   0.2676  0.92394 2.727e-02 0.1090678        84
+                                 (xv) derivados de los autores, mismos sujetos que el principal [log(di)]  FTD / CN   10   0.817282   0.4200  1.59025 5.509e-01 0.6594059        84
+                                 (xv) derivados de los autores, mismos sujetos que el principal [log(di)]  AD / FTD   10   0.608386   0.3169  1.16812 1.347e-01 0.5388981        84
+                                          (xv) derivados de los autores, todos los sujetos con datos [di]   AD - CN   10  -7.355329 -12.4794 -2.23126 5.086e-03 0.0203450        86
+                                          (xv) derivados de los autores, todos los sujetos con datos [di]  FTD - CN   10  -2.638148  -8.1055  2.82919 3.428e-01 0.8545391        86
+                                          (xv) derivados de los autores, todos los sujetos con datos [di]  AD - FTD   10  -4.717180 -10.0155  0.58117 8.073e-02 0.3229396        86
+                                     (xv) derivados de los autores, todos los sujetos con datos [log(di)]   AD / CN   10   0.478716   0.2595  0.88312 1.860e-02 0.0743895        86
+                                     (xv) derivados de los autores, todos los sujetos con datos [log(di)]  FTD / CN   10   0.739248   0.3844  1.42181 3.637e-01 0.7274570        86
+                                     (xv) derivados de los autores, todos los sujetos con datos [log(di)]  AD / FTD   10   0.647571   0.3436  1.22044 1.780e-01 0.7121901        86
+
+
+========== 6b. H1 del protocolo: amplitud en la frecuencia de estímulo en O1, O2, Pz, P3 y P4 (µV/raíz de Hz) 
+   freq_f group_label  n media    de mediana   p25   p75 media_geom dur_mediana_s
+1       5          CN 27 2.276 1.119   2.129 1.558 3.034      1.973             8
+2       5          AD 34 3.019 2.065   2.547 1.429 4.050      2.272             5
+3       5         FTD 20 2.047 1.163   1.654 1.222 2.811      1.741             4
+4      10          CN 29 5.889 2.989   5.898 3.621 7.081      5.080             4
+5      10          AD 32 3.606 2.079   3.587 1.955 4.978      2.892             4
+6      10         FTD 21 3.266 1.896   3.061 2.114 3.930      2.602             4
+7      15          CN 29 2.520 1.008   2.511 1.742 3.373      2.310             4
+8      15          AD 33 2.511 1.558   2.440 1.495 2.994      1.942             4
+9      15         FTD 20 2.183 1.922   1.623 1.139 2.343      1.540             4
+10     20          CN 28 2.517 1.121   2.520 1.697 3.012      2.272             4
+11     20          AD 34 1.745 1.177   1.609 1.005 2.168      1.328             4
+12     20         FTD 21 1.906 1.040   1.859 1.646 1.947      1.580             4
+            modelo shapiro_W shapiro_p asimetria curtosis_exceso levene_p fligner_p  de_CN  de_AD de_FTD razon_de
+1      H1, LMM amp    0.9436 7.436e-10    0.8657           2.852   0.5798    0.7107 1.3742 1.2447  1.124    1.223
+2 H1, LMM log(amp)    0.9869 4.661e-03   -0.3516           0.540   0.2834    0.2503 0.3849 0.3841  0.431    1.122
+          variante        y freq      F df1   df2         p      p_BH n_sujetos
+         principal      amp    5  2.099   2 231.8 1.249e-01 2.499e-01        85
+         principal      amp   10 17.999   2 228.8 5.501e-08 2.200e-07        85
+         principal      amp   15  0.309   2 227.1 7.347e-01 7.347e-01        85
+         principal      amp   20  1.577   2 227.7 2.088e-01 2.784e-01        85
+         principal log(amp)    5  0.447   2 146.1 6.403e-01 6.403e-01        85
+         principal log(amp)   10  7.057   2 143.2 1.194e-03 4.777e-03        85
+         principal log(amp)   15  1.857   2 143.1 1.598e-01 2.131e-01        85
+         principal log(amp)   20  4.337   2 143.3 1.483e-02 2.967e-02        85
+            minimo log(amp)    5  0.492   2 253.5 6.120e-01 6.120e-01        85
+            minimo log(amp)   10  9.583   2 251.5 9.754e-05 3.902e-04        85
+            minimo log(amp)   15  1.000   2 251.4 3.692e-01 4.923e-01        85
+            minimo log(amp)   20  4.536   2 255.2 1.160e-02 2.320e-02        85
+     ica_sin_regla log(amp)    5  0.427   2 147.9 6.530e-01 6.530e-01        85
+     ica_sin_regla log(amp)   10  6.922   2 145.1 1.345e-03 5.378e-03        85
+     ica_sin_regla log(amp)   15  1.813   2 143.7 1.669e-01 2.225e-01        85
+     ica_sin_regla log(amp)   20  4.661   2 144.0 1.093e-02 2.185e-02        85
+          epoca_1s log(amp)    5  0.472   2 135.8 6.249e-01 6.249e-01        85
+          epoca_1s log(amp)   10  6.274   2 133.4 2.488e-03 9.951e-03        85
+          epoca_1s log(amp)   15  1.856   2 133.3 1.604e-01 2.138e-01        85
+          epoca_1s log(amp)   20  5.371   2 130.7 5.734e-03 1.147e-02        85
+          epoca_4s log(amp)    5  1.750   2 145.2 1.775e-01 2.366e-01        84
+          epoca_4s log(amp)   10  4.650   2 136.1 1.113e-02 4.452e-02        84
+          epoca_4s log(amp)   15  0.710   2 135.7 4.935e-01 4.935e-01        84
+          epoca_4s log(amp)   20  3.333   2 134.1 3.867e-02 7.734e-02        84
+      ref_promedio log(amp)    5  1.609   2 147.9 2.035e-01 2.035e-01        85
+      ref_promedio log(amp)   10  9.770   2 145.2 1.045e-04 4.181e-04        85
+      ref_promedio log(amp)   15  2.790   2 143.7 6.474e-02 8.632e-02        85
+      ref_promedio log(amp)   20  6.384   2 142.1 2.212e-03 4.425e-03        85
+        umbral_200 log(amp)    5  0.443   2 146.0 6.433e-01 6.433e-01        85
+        umbral_200 log(amp)   10  7.050   2 143.2 1.201e-03 4.805e-03        85
+        umbral_200 log(amp)   15  1.932   2 143.0 1.486e-01 1.982e-01        85
+        umbral_200 log(amp)   20  4.366   2 141.2 1.446e-02 2.892e-02        85
+        ojos_ambos log(amp)    5  0.306   2 126.7 7.372e-01 7.372e-01        85
+        ojos_ambos log(amp)   10  5.830   2 124.4 3.801e-03 7.601e-03        85
+        ojos_ambos log(amp)   15  1.791   2 124.2 1.710e-01 2.280e-01        85
+        ojos_ambos log(amp)   20  6.309   2 123.4 2.462e-03 7.601e-03        85
+ rechazo_protocolo log(amp)    5  0.675   2 145.8 5.108e-01 5.108e-01        85
+ rechazo_protocolo log(amp)   10  6.339   2 141.3 2.310e-03 9.241e-03        85
+ rechazo_protocolo log(amp)   15  2.350   2 141.1 9.913e-02 1.322e-01        85
+ rechazo_protocolo log(amp)   20  3.863   2 141.0 2.326e-02 4.652e-02        85
+           modelo contraste freq estimacion       li      ls         p      p_BH
+      H1, LMM amp   AD - CN    5   0.705085 -0.18688  1.5970 1.207e-01 1.610e-01
+      H1, LMM amp  FTD - CN    5  -0.210863 -1.22139  0.7997 6.814e-01 6.814e-01
+      H1, LMM amp   AD - CN   10  -2.311292 -3.19919 -1.4234 6.194e-07 2.478e-06
+      H1, LMM amp  FTD - CN   10  -2.587187 -3.57591 -1.5985 5.459e-07 2.184e-06
+      H1, LMM amp   AD - CN   15   0.005052 -0.87754  0.8876 9.910e-01 9.910e-01
+      H1, LMM amp  FTD - CN   15  -0.349711 -1.34745  0.6480 4.905e-01 6.540e-01
+      H1, LMM amp   AD - CN   20  -0.773721 -1.65683  0.1094 8.564e-02 1.610e-01
+      H1, LMM amp  FTD - CN   20  -0.602592 -1.59543  0.3902 2.330e-01 4.660e-01
+      H1, LMM amp  AD - FTD    5   0.915948 -0.05592  1.8878 6.460e-02 2.584e-01
+      H1, LMM amp  AD - FTD   10   0.275895 -0.69464  1.2464 5.759e-01 7.259e-01
+      H1, LMM amp  AD - FTD   15   0.354763 -0.62307  1.3326 4.754e-01 7.259e-01
+      H1, LMM amp  AD - FTD   20  -0.171129 -1.13167  0.7894 7.259e-01 7.259e-01
+ H1, LMM log(amp)   AD / CN    5   1.069320  0.72887  1.5688 7.301e-01 7.301e-01
+ H1, LMM log(amp)  FTD / CN    5   0.875719  0.56843  1.3491 5.449e-01 5.449e-01
+ H1, LMM log(amp)   AD / CN   10   0.532975  0.36361  0.7812 1.423e-03 5.692e-03
+ H1, LMM log(amp)  FTD / CN   10   0.502573  0.32809  0.7699 1.754e-03 7.015e-03
+ H1, LMM log(amp)   AD / CN   15   0.820405  0.56048  1.2009 3.061e-01 4.082e-01
+ H1, LMM log(amp)  FTD / CN   15   0.658992  0.42916  1.0119 5.658e-02 1.034e-01
+ H1, LMM log(amp)   AD / CN   20   0.570429  0.38968  0.8350 4.166e-03 8.333e-03
+ H1, LMM log(amp)  FTD / CN   20   0.680794  0.44397  1.0439 7.756e-02 1.034e-01
+ H1, LMM log(amp)  AD / FTD    5   1.221076  0.80379  1.8550 3.467e-01 5.349e-01
+ H1, LMM log(amp)  AD / FTD   10   1.060492  0.69827  1.6106 7.816e-01 7.816e-01
+ H1, LMM log(amp)  AD / FTD   15   1.244938  0.81810  1.8945 3.041e-01 5.349e-01
+ H1, LMM log(amp)  AD / FTD   20   0.837888  0.55316  1.2692 4.012e-01 5.349e-01
+
+
+========== 7. Control B1: el mismo índice con ojos cerrados y sin estímulo 
+Índice sin estímulo (tramos entre bloques), por frecuencia y grupo
+                  freq group_label  n segundos_mediana epocas_mediana  media     de mediana    p25    p75 media_geom
+1  post_nostim_di_10Hz          CN 29            38.00           19.0 2.3509 1.7555  1.8776 1.1972 3.0069     1.8199
+2  post_nostim_di_10Hz          AD 34            38.00           18.5 1.0646 0.7385  0.9061 0.7105 1.1750     0.9330
+3  post_nostim_di_10Hz         FTD 21            26.82           13.0 2.2751 5.0556  1.0603 0.8388 1.5336     1.2488
+4  post_nostim_di_15Hz          CN 29            38.00           19.0 0.9902 0.2614  0.9889 0.7638 1.1009     0.9565
+5  post_nostim_di_15Hz          AD 34            38.00           18.5 0.8905 0.2310  0.9126 0.7345 1.0627     0.8587
+6  post_nostim_di_15Hz         FTD 21            26.82           13.0 0.9498 0.2383  0.9755 0.7913 1.1092     0.9151
+7  post_nostim_di_20Hz          CN 29            38.00           19.0 1.0311 0.2476  1.0090 0.9290 1.1361     1.0038
+8  post_nostim_di_20Hz          AD 34            38.00           18.5 1.0526 0.2610  0.9943 0.8804 1.2062     1.0234
+9  post_nostim_di_20Hz         FTD 21            26.82           13.0 1.0195 0.3749  0.9749 0.7505 1.1327     0.9603
+10  post_nostim_di_5Hz          CN 29            38.00           19.0 0.8102 0.1763  0.8090 0.6634 0.8761     0.7924
+11  post_nostim_di_5Hz          AD 34            38.00           18.5 0.9840 0.4011  0.9058 0.6735 1.2904     0.8997
+12  post_nostim_di_5Hz         FTD 21            26.82           13.0 0.8332 0.2484  0.8186 0.6472 0.9843     0.7974
+
+--- Control: sin_estimulo | sujetos con ambos: 82 
+Type III Analysis of Variance Table with Satterthwaite's method
+                      Sum Sq Mean Sq NumDF DenDF F value  Pr(>F)    
+group_label             14.8     7.4     2    77    9.84 0.00016 ***
+condicion               75.5    75.5     1    79  100.06 1.1e-15 ***
+age                      0.1     0.1     1    77    0.19 0.66389    
+sex_M                    0.0     0.0     1    77    0.06 0.81512    
+group_label:condicion    1.5     0.8     2    79    1.01 0.36988    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Contrastes de grupo dentro de cada condición, escala log(di) 
+condicion = control:
+ contrast  ratio     SE    df lower.CL upper.CL null t.ratio p.value
+ AD / CN  0.5246 0.1210 155.0   0.3325   0.8275    1  -2.796  0.0058
+ FTD / CN 0.6966 0.1779 155.4   0.4206   1.1537    1  -1.416  0.1589
+
+condicion = fotica:
+ contrast  ratio     SE    df lower.CL upper.CL null t.ratio p.value
+ AD / CN  0.4662 0.1076 155.0   0.2955   0.7354    1  -3.308  0.0012
+ FTD / CN 0.4279 0.1093 155.4   0.2583   0.7087    1  -3.324  0.0011
+
+Results are averaged over the levels of: sex_M 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+Intervals are back-transformed from the log scale 
+Tests are performed on the log scale 
+Interacción grupo x condición (cuánto cambia el contraste de grupo con el estímulo)
+ group_label_trt.vs.ctrl condicion_revpairwise  ratio     SE df lower.CL upper.CL null t.ratio p.value
+ AD / CN                 fotica / control      0.8887 0.2798 79   0.4748    1.663    1  -0.375  0.7088
+ FTD / CN                fotica / control      0.6143 0.2162 79   0.3049    1.238    1  -1.385  0.1701
+
+Results are averaged over the levels of: sex_M 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+Intervals are back-transformed from the log scale 
+Tests are performed on the log scale 
+Type III Analysis of Variance Table with Satterthwaite's method
+                      Sum Sq Mean Sq NumDF DenDF F value  Pr(>F)    
+group_label              650     325     2    77    3.95   0.023 *  
+condicion               2196    2196     1    79   26.67 1.8e-06 ***
+age                      131     131     1    77    1.60   0.210    
+sex_M                      2       2     1    77    0.03   0.864    
+group_label:condicion    543     271     2    79    3.30   0.042 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Contrastes de grupo dentro de cada condición, escala di 
+condicion = control:
+ contrast estimate    SE    df lower.CL upper.CL t.ratio p.value
+ AD - CN    -1.014 2.372 155.6   -5.701    3.672  -0.428  0.6695
+ FTD - CN    0.363 2.627 155.8   -4.826    5.552   0.138  0.8903
+
+condicion = fotica:
+ contrast estimate    SE    df lower.CL upper.CL t.ratio p.value
+ AD - CN    -8.148 2.372 155.6  -12.835   -3.462  -3.435  0.0008
+ FTD - CN   -7.844 2.627 155.8  -13.033   -2.655  -2.986  0.0033
+
+Results are averaged over the levels of: sex_M 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+Interacción grupo x condición (cuánto cambia el contraste de grupo con el estímulo)
+ group_label_trt.vs.ctrl condicion_revpairwise estimate    SE    df lower.CL upper.CL t.ratio p.value
+ AD - CN                 fotica - control        -7.134 3.290 78.99   -13.68  -0.5856  -2.168  0.0331
+ FTD - CN                fotica - control        -8.207 3.677 78.99   -15.53  -0.8884  -2.232  0.0284
+
+Results are averaged over the levels of: sex_M 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+ANCOVA: log(índice fótico) ajustado por log(índice de control), EE HC3
+               Estimate Std. Error t value Pr(>|t|)
+group_labelAD  -0.67498     0.3230 -2.0896  0.04004
+group_labelFTD -0.79897     0.3445 -2.3191  0.02311
+log(control)    0.05387     0.1787  0.3014  0.76391
+Correlación de Spearman entre el índice fótico y el de control a 10 Hz: 0.1227 p = 0.2722 
+
+--- Control: reposo_ds004504 | sujetos con ambos: 79 
+Type III Analysis of Variance Table with Satterthwaite's method
+                      Sum Sq Mean Sq NumDF DenDF F value  Pr(>F)    
+group_label             10.0     5.0     2    74    7.54   0.001 ** 
+condicion               53.5    53.5     1    76   80.78 1.4e-13 ***
+age                      0.1     0.1     1    74    0.17   0.680    
+sex_M                    0.2     0.2     1    74    0.33   0.566    
+group_label:condicion    1.5     0.8     2    76    1.15   0.323    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Contrastes de grupo dentro de cada condición, escala log(di) 
+condicion = control:
+ contrast  ratio     SE    df lower.CL upper.CL null t.ratio p.value
+ AD / CN  0.4891 0.1176 142.2   0.3041   0.7867    1  -2.975  0.0034
+ FTD / CN 0.7573 0.2013 143.7   0.4477   1.2808    1  -1.046  0.2974
+
+condicion = fotica:
+ contrast  ratio     SE    df lower.CL upper.CL null t.ratio p.value
+ AD / CN  0.4898 0.1177 142.2   0.3045   0.7878    1  -2.969  0.0035
+ FTD / CN 0.4827 0.1283 143.7   0.2854   0.8164    1  -2.740  0.0069
+
+Results are averaged over the levels of: sex_M 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+Intervals are back-transformed from the log scale 
+Tests are performed on the log scale 
+Interacción grupo x condición (cuánto cambia el contraste de grupo con el estímulo)
+ group_label_trt.vs.ctrl condicion_revpairwise  ratio     SE df lower.CL upper.CL null t.ratio p.value
+ AD / CN                 fotica / control      1.0014 0.3006 76   0.5507    1.821    1   0.005  0.9963
+ FTD / CN                fotica / control      0.6374 0.2149 76   0.3257    1.248    1  -1.336  0.1856
+
+Results are averaged over the levels of: sex_M 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+Intervals are back-transformed from the log scale 
+Tests are performed on the log scale 
+Type III Analysis of Variance Table with Satterthwaite's method
+                      Sum Sq Mean Sq NumDF DenDF F value  Pr(>F)    
+group_label              421     211     2    74    3.37   0.040 *  
+condicion               1607    1607     1    76   25.69 2.7e-06 ***
+age                      201     201     1    74    3.22   0.077 .  
+sex_M                     15      15     1    74    0.24   0.628    
+group_label:condicion    245     122     2    76    1.96   0.148    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Contrastes de grupo dentro de cada condición, escala di 
+condicion = control:
+ contrast estimate    SE    df lower.CL upper.CL t.ratio p.value
+ AD - CN    -1.611 2.117 149.4   -5.794    2.573  -0.761  0.4480
+ FTD - CN    0.267 2.346 149.8   -4.370    4.903   0.114  0.9097
+
+condicion = fotica:
+ contrast estimate    SE    df lower.CL upper.CL t.ratio p.value
+ AD - CN    -6.234 2.117 149.4  -10.418   -2.050  -2.944  0.0038
+ FTD - CN   -5.591 2.346 149.8  -10.227   -0.954  -2.382  0.0184
+
+Results are averaged over the levels of: sex_M 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+Interacción grupo x condición (cuánto cambia el contraste de grupo con el estímulo)
+ group_label_trt.vs.ctrl condicion_revpairwise estimate    SE df lower.CL upper.CL t.ratio p.value
+ AD - CN                 fotica - control        -4.623 2.916 76   -10.43   1.1847  -1.585  0.1170
+ FTD - CN                fotica - control        -5.857 3.275 76   -12.38   0.6648  -1.789  0.0776
+
+Results are averaged over the levels of: sex_M 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+ANCOVA: log(índice fótico) ajustado por log(índice de control), EE HC3
+               Estimate Std. Error t value Pr(>|t|)
+group_labelAD   -0.3954     0.3079  -1.284  0.20327
+group_labelFTD  -0.6265     0.3207  -1.954  0.05464
+log(control)     0.3013     0.1360   2.215  0.02993
+Correlación de Spearman entre el índice fótico y el de control a 10 Hz: 0.279 p = 0.01276 
+
+
+========== 8. TAR durante 10 Hz y en reposo; IAF en reposo 
+  group_label tar10_media tar10_de tar10_mediana iaf10_media iaf10_de
+1          CN      0.2791   0.2635        0.1777      10.000   0.4629
+2          AD      1.0385   1.0368        0.6482       9.625   1.0080
+3         FTD      0.8362   0.9967        0.3666       9.548   1.1609
+  group_label  n tar_media tar_de tar_mediana iaf_media iaf_de
+1          CN 28    0.2629 0.1896      0.2024     9.821 0.9739
+2          AD 35    1.5879 1.3245      1.2870     8.300 1.6006
+3         FTD 22    0.8607 0.9319      0.4123     9.136 1.6416
+Levene (mediana) para la IAF de reposo: p = 0.2024 
+                           modelo        termino estimacion ee_HC3       li      ls         p  n
+            TAR fótica 10 Hz, OLS  group_labelAD     0.7291 0.1868  0.35723  1.1010 2.014e-04 82
+            TAR fótica 10 Hz, OLS group_labelFTD     0.5810 0.2463  0.09045  1.0715 2.089e-02 82
+        log TAR fótica 10 Hz, OLS  group_labelAD     1.2086 0.2452  0.72040  1.6969 4.629e-06 82
+        log TAR fótica 10 Hz, OLS group_labelFTD     0.8346 0.3320  0.17355  1.4956 1.402e-02 82
+ TAR fótica 10 Hz, OLS con épocas  group_labelAD     0.7425 0.1946  0.35491  1.1301 2.751e-04 82
+ TAR fótica 10 Hz, OLS con épocas group_labelFTD     0.6022 0.2586  0.08716  1.1172 2.253e-02 82
+                  TAR reposo, OLS  group_labelAD     1.2577 0.2105  0.83873  1.6767 6.101e-08 85
+                  TAR reposo, OLS group_labelFTD     0.5340 0.2325  0.07137  0.9966 2.423e-02 85
+              log TAR reposo, OLS  group_labelAD     1.6068 0.2322  1.14461  2.0689 1.016e-09 85
+              log TAR reposo, OLS group_labelFTD     0.8845 0.2786  0.33006  1.4389 2.129e-03 85
+                  IAF reposo, OLS  group_labelAD    -1.5957 0.3445 -2.28122 -0.9102 1.381e-05 85
+                  IAF reposo, OLS group_labelFTD    -0.6352 0.4261 -1.48319  0.2129 1.400e-01 85
+
+
+========== 9. Sexo (exploratorio): contraste a 10 Hz en cada sexo e interacción grupo x sexo 
+Interacción grupo x sexo a 10 Hz, escala di 
+freq_f = 10:
+ group_label_trt.vs.ctrl sex_M_pairwise estimate    SE    df lower.CL upper.CL t.ratio p.value
+ AD - CN                 0 - 1            -1.769 4.545 243.6  -10.721    7.183  -0.389  0.6974
+ FTD - CN                0 - 1             2.085 5.039 239.5   -7.842   12.012   0.414  0.6794
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+Interacción grupo x sexo a 10 Hz, escala log(di) 
+freq_f = 10:
+ group_label_trt.vs.ctrl sex_M_pairwise  ratio     SE    df lower.CL upper.CL null t.ratio p.value
+ AD / CN                 0 / 1          0.5487 0.2870 212.2   0.1957    1.539    1  -1.147  0.2526
+ FTD / CN                0 / 1          1.2059 0.7004 207.3   0.3837    3.790    1   0.322  0.7476
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+Intervals are back-transformed from the log scale 
+Tests are performed on the log scale 
+                             modelo contraste freq estimacion       li       ls        p     p_BH
+               hombres [di], n = 43   AD - CN   10    -7.0452 -14.1244  0.03409 0.051097 0.204387
+               hombres [di], n = 43  FTD - CN   10    -8.8260 -15.6263 -2.02583 0.011388 0.045552
+               hombres [di], n = 43  AD - FTD   10     1.7809  -5.7992  9.36101 0.642779 0.929655
+               mujeres [di], n = 42   AD - CN   10    -9.0540 -14.7511 -3.35691 0.002110 0.008441
+               mujeres [di], n = 42  FTD - CN   10    -7.1337 -14.3133  0.04584 0.051454 0.205817
+               mujeres [di], n = 42  AD - FTD   10    -1.9202  -8.2543  4.41386 0.549214 0.844372
+      interacción grupo x sexo [di]   AD - CN   10    -1.7693 -10.7212  7.18267 0.697390       NA
+      interacción grupo x sexo [di]  FTD - CN   10     2.0850  -7.8423 12.01240 0.679436       NA
+          hombres [log(di)], n = 43   AD / CN   10     0.6555   0.3063  1.40267 0.273039 0.717246
+          hombres [log(di)], n = 43  FTD / CN   10     0.4000   0.1914  0.83603 0.015443 0.061774
+          hombres [log(di)], n = 43  AD / FTD   10     1.6387   0.7235  3.71161 0.233257 0.469018
+          mujeres [log(di)], n = 42   AD / CN   10     0.3658   0.1789  0.74806 0.006255 0.025021
+          mujeres [log(di)], n = 42  FTD / CN   10     0.4851   0.1971  1.19409 0.114440 0.228880
+          mujeres [log(di)], n = 42  AD / FTD   10     0.7541   0.3402  1.67126 0.483904 0.967808
+ interacción grupo x sexo [log(di)]   AD / CN   10     0.5487   0.1957  1.53874 0.252552       NA
+ interacción grupo x sexo [log(di)]  FTD / CN   10     1.2059   0.3837  3.78993 0.747550       NA
+     
+       F  M
+  CN  11 18
+  AD  23 12
+  FTD  8 14
+
+
+========== 10. EA frente a DFT a 10 Hz 
+Diferencia EA - DFT del modelo especificado con IC del 95 % y del 90 %:
+freq_f = 10:
+ contrast estimate   SE  df lower.CL upper.CL t.ratio p.value
+ CN - AD     8.302 2.21 245     3.09     13.5   3.753  0.0006
+ CN - FTD    8.197 2.46 245     2.39     14.0   3.327  0.0029
+ AD - FTD   -0.105 2.42 245    -5.81      5.6  -0.043  0.9990
+
+Results are averaged over the levels of: sex_M 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+Conf-level adjustment: tukey method for comparing a family of 3 estimates 
+P value adjustment: tukey method for comparing a family of 3 estimates 
+freq_f = 10:
+ contrast estimate   SE  df lower.CL upper.CL t.ratio p.value
+ CN - AD     8.302 2.21 245     3.74    12.86   3.753  0.0006
+ CN - FTD    8.197 2.46 245     3.12    13.28   3.327  0.0029
+ AD - FTD   -0.105 2.42 245    -5.09     4.88  -0.043  0.9990
+
+Results are averaged over the levels of: sex_M 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.9 
+Conf-level adjustment: tukey method for comparing a family of 3 estimates 
+P value adjustment: tukey method for comparing a family of 3 estimates 
+Hedges' g |        95% CI
+-------------------------
+-0.02     | [-0.56, 0.52]
+
+- Estimated using pooled SD.
+g de Hedges a 10 Hz (H2 del protocolo: EA - CN <= -0,5)
+ contraste   escala n_a n_b        g      li       ls
+   AD - CN original  32  29 -0.60165 -1.1070 -0.09145
+  FTD - CN original  21  29 -0.53475 -1.0950  0.03090
+  AD - FTD original  32  21 -0.01826 -0.5605  0.52413
+   AD - CN      log  32  29 -0.75560 -1.2670 -0.23822
+  FTD - CN      log  21  29 -0.81878 -1.3913 -0.23846
+  AD - FTD      log  32  21  0.07717 -0.4657  0.61928
+
+Solo pacientes, OLS a 10 Hz con y sin MMSE (A1b, exploratorio), EE HC3
+post_10Hz_di ~ group_label + age + sex_M + post_10Hz_nep | FTD - AD: 0.081 EE 2.275 p 0.972  
+post_10Hz_di ~ group_label + mmse + age + sex_M + post_10Hz_nep | FTD - AD: 0.816 EE 2.621 p 0.757 | MMSE: -0.165 p 0.374 
+log(post_10Hz_di) ~ group_label + age + sex_M + post_10Hz_nep | FTD - AD: -0.129 EE 0.344 p 0.71  
+log(post_10Hz_di) ~ group_label + mmse + age + sex_M + post_10Hz_nep | FTD - AD: 0.116 EE 0.4 p 0.772 | MMSE: -0.055 p 0.112 
+
+
+========== 11. Gravedad dentro de la EA 
+Spearman rho = -0.2271 p = 0.2112 n = 32 
+            Estimate Std. Error t value Pr(>|t|)
+(Intercept)  9.81472     9.9280  0.9886   0.3310
+mmse        -0.07317     0.2647 -0.2764   0.7842
+age         -0.03033     0.1546 -0.1962   0.8458
+Spearman parcial controlando la edad: -0.2122 p = 0.2518 
+
+Listo: 218 cifras clave en reanalysis/resultados/cifras_clave.csv 
+R version 4.6.1 (2026-06-24)
+Platform: aarch64-apple-darwin23
+Running under: macOS Golden Gate 27.0.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: America/Bogota
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+ [1] lmtest_0.9-40      zoo_1.9-1          sandwich_3.1-3     car_3.1-5          carData_3.0-6      effectsize_1.0.3   tidyr_1.3.2        dplyr_1.2.1        clubSandwich_0.7.0 glmmTMB_1.1.15.2  
+[11] emmeans_2.0.4      lmerTest_3.2-1     lme4_2.0-6         Matrix_1.7-5      
+
+loaded via a namespace (and not attached):
+ [1] generics_0.1.4      lattice_0.22-9      magrittr_2.0.5      grid_4.6.1          estimability_2.0.0  RColorBrewer_1.1-3  mvtnorm_1.4-2       Formula_1.2-6       RTMB_2.0           
+[10] survival_3.8-6      multcomp_1.4-32     mgcv_1.9-4          purrr_1.2.2         scales_1.4.0        TH.data_1.1-5       codetools_0.2-20    numDeriv_2016.8-1.1 abind_1.4-8        
+[19] reformulas_0.4.4    Rdpack_2.6.6        cli_3.6.6           rlang_1.3.0         rbibutils_2.4.1     splines_4.6.1       withr_3.0.3         datawizard_1.4.1    tools_4.6.1        
+[28] MatrixModels_0.5-4  SparseM_1.84-2      nloptr_2.2.1        coda_0.19-4.1       minqa_1.2.8         ggplot2_4.0.3       bayestestR_0.20.0   boot_1.3-32         vctrs_0.7.3        
+[37] R6_2.6.1            stats4_4.6.1        lifecycle_1.0.5     MASS_7.3-65         insight_1.6.0       pkgconfig_2.0.3     pillar_1.11.1       gtable_0.3.6        glue_1.8.1         
+[46] Rcpp_1.1.2          tibble_3.3.1        tidyselect_1.2.1    parameters_0.30.0   farver_2.1.2        xtable_1.8-8        nlme_3.1-169        DHARMa_0.5.1        TMB_1.9.25         
+[55] compiler_4.6.1      quantreg_6.1        S7_0.2.2           

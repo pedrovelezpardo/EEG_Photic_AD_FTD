@@ -1,116 +1,107 @@
-# Selective 10-Hz photic driving deficit shared between Alzheimer's and frontotemporal dementia
+# Photic driving at 10 Hz in Alzheimer's disease and frontotemporal dementia and its overlap with endogenous alpha activity
 
-Companion repository for the manuscript:
-
-> **Selective 10-Hz photic driving deficit shared between Alzheimer's and frontotemporal dementia.**
-> Velez-Pardo P, Montoya Monsalve R, Vasquez D, Campuzano Cortina S, Montoya Guevara E.
-> Universidad CES / Grupo de Neurociencias de Antioquia (GNA), Universidad de Antioquia. 2026.
+This repository holds the analysis code, the subject-level features and the outputs of every analysis for the manuscript with this title, submitted for publication in December 2026. The authors are Pedro Velez-Pardo, Ricardo Montoya Monsalve, Daniel Vasquez, Sofía Campuzano Cortina and Eduardo Montoya Guevara (Universidad CES and Grupo de Neurociencias de Antioquia, Universidad de Antioquia, Medellín, Colombia).
 
 Correspondence: `pvelez@ces.edu.co`
 
----
+## Data
 
-## What this repository contains
+The study is a secondary analysis of two EEG datasets from the same cohort, released on OpenNeuro under a CC0 license.
 
-This is an analysis-only repository. The raw EEG data are hosted on OpenNeuro under CC0:
+| Dataset | Version | Recordings | Size | Link |
+|---|---|---|---|---|
+| ds006036 | 1.1.0 | EEG during photic stimulation at 5, 10, 15 and 20 Hz | 1,092 MB | https://doi.org/10.18112/openneuro.ds006036.v1.1.0 |
+| ds004504 | 1.0.9 | Resting-state EEG with eyes closed | 2,830 MB | https://openneuro.org/datasets/ds004504/versions/1.0.9 |
 
-- Resting-state EEG: [OpenNeuro `ds004504`](https://openneuro.org/datasets/ds004504)
-- Photic stimulation EEG: [OpenNeuro `ds006036`](https://openneuro.org/datasets/ds006036)
+The raw recordings are not copied here. `download/download_openneuro.py` downloads these versions into `data/openneuro/` and checks each file against the identifier that OpenNeuro publishes for it, which is the SHA-256 for recordings stored with git-annex and the git blob hash for small files. The preprocessed files distributed with ds006036 (`derivatives/eeglab`, 1,072 MB) are needed only for one sensitivity analysis.
 
-We provide the derived data (subject-level feature matrices), analysis code, statistical outputs, and figures required to reproduce every result in the manuscript.
+Version 1.1.0 of ds006036 corrected the file names of the photic recordings. Traced by the content of their signal files, 85 of the 88 recordings of version 1.1.0 are identical to a recording of version 1.0.7, and 83 of those 85 carry a different participant identifier in the two versions, always within the same diagnostic group. The other three recordings are new in version 1.1.0. The folder `relabeling/` documents this comparison. Every result in this repository uses version 1.1.0.
 
 ## Repository structure
 
 ```
-├── manuscript/                     Final PDF
-├── code/                                     Python + R analysis scripts
-│   ├── pipeline_photic.py                        Standalone script: preprocessing + DI + wPLI
-│   ├── pipeline_resting_loso.py                  Standalone script: resting + LOSO ML
-│   ├── EEG_Photic_AD_FTD_Pipeline.ipynb          Original Colab notebook (photic)
-│   ├── Reanalisis_Montoya.ipynb                  Resting IAF/TAR + reliability re-analysis
-│   ├── analysis_lme4.R                           R script: mixed-effects models (lme4)
-│   ├── tost_wpli.py                              TOST equivalence for wPLI
-│   ├── sensitivity_di.py                         Log/winsor/rank robustness for DI
-│   ├── lmm_sensitivity.py                        LMM under 3 transforms
-│   └── generate_figures.py                       Regenerates all 5 publication figures
-├── data_derived/                   Subject-level feature matrices
-│   ├── features_merged.csv                Merged photic + resting (n=83, 239 cols)
-│   ├── features_resting.csv               Resting-only features
-│   ├── wpli_10Hz.csv                      wPLI @ 10 Hz per ROI pair (n=59)
-│   ├── loso_results.csv                   LOSO classification results
-│   └── loso_bootstrap_ci.csv              Bootstrap 95% CI (10,000 iter)
-├── figures/                        Publication figures (PNG + PDF + TIFF)
-├── results/                        Statistical outputs
-│   ├── supplementary_table_S3_sensitivity_di.csv       Robustness of DI @ 10 Hz
-│   ├── supplementary_table_S3_ranks.csv                Kruskal-Wallis post-hocs
-│   ├── supplementary_table_S4_wpli_tost.csv            TOST equivalence for wPLI
-│   ├── reliability_by_freq.csv                         Split-half ICC across freqs
-│   └── IAF_TAR_resting_vs_photic.csv                   Resting vs photic estimates
-├── requirements.txt                Python dependencies
-├── LICENSE                         MIT
-└── README.md
+├── code/                     Preprocessing and feature functions of the original pipeline, imported by reanalysis/
+│   ├── pipeline_photic.py
+│   └── pipeline_resting_loso.py
+├── download/
+│   └── download_openneuro.py Downloads ds006036 1.1.0 and ds004504 1.0.9 and verifies every file
+├── openneuro_listings/       File lists of each dataset version, saved from the OpenNeuro API on 10-12-2026
+├── relabeling/               Comparison of ds006036 versions 1.0.7 and 1.1.0
+│   ├── 02_reetiquetado_ds006036.py
+│   ├── salida_02_reetiquetado_ds006036.txt
+│   ├── mapa_ds006036_v1.0.7_a_v1.1.0.csv   Recording-by-recording map between the two versions
+│   └── inputs_v1/            Features of the original analysis, computed with the file names of version 1.0.7
+├── reanalysis/               Scripts of the analysis and correr_todo.sh, which runs them in order
+│   ├── derivados/            Subject-level features, one CSV per preprocessing variant, and the spectra of clean epochs
+│   ├── resultados/           Outputs of every analysis (CSV tables, console logs salida_*.txt, numbers and tables
+│   │                         of the manuscript in cifras_manuscrito.csv, tablas_manuscrito.md and tablas_suplemento.md)
+│   ├── figuras/              Figures 1 to 5 of the manuscript (PDF) with PNG previews
+│   └── kit/                  Frozen copy of the module that sets the style of the figures
+├── CITATION.cff
+├── LICENSE
+├── MANIFEST.tsv              Size and SHA-256 of every file in the repository
+└── requirements.txt
 ```
 
 ## Reproducing the results
 
-### 1. Download raw data
+The analysis used Python 3.11.4 with the packages in `requirements.txt` and R 4.6.1 with lme4 2.0.6, lmerTest 3.2.1, emmeans 2.0.4, nlme 3.1.169, glmmTMB 1.1.15.2, clubSandwich 0.7.0, quantreg 6.1, DHARMa 0.5.1, effectsize 1.0.3, car 3.1.5, sandwich 3.1.3, lmtest 0.9.40, dplyr 1.2.1 and tidyr 1.3.2. Random seeds are fixed, except in the elastic-net logistic regression (see below).
 
 ```bash
-# OpenNeuro CLI or manual download
-openneuro-cli download ds004504
-openneuro-cli download ds006036
-```
-
-Cross-subject matching is by BIDS participant identifier (`sub-XXX`).
-
-### 2. Install Python dependencies
-
-```bash
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+python download/download_openneuro.py ds006036
+python download/download_openneuro.py ds004504
+python download/download_openneuro.py ds006036_derivatives
+bash reanalysis/correr_todo.sh
 ```
 
-Main dependencies: `mne==1.12.1`, `scikit-learn==1.7.2`, `scipy==1.13`, `statsmodels==0.14`, `pandas`, `numpy`, `matplotlib`.
+`correr_todo.sh` runs nine steps and writes the console output of each one to `reanalysis/resultados/salida_<script>.txt`. A number after the command starts at that step.
 
-### 3. Run the pipeline
+| Step | Script | What it does | Reads |
+|---|---|---|---|
+| 1 | `01_procesar_eeg.py fotica` | Preprocesses ds006036 with the original pipeline, which keeps independent components peaking within 1.5 Hz of a stimulation frequency, and also without that rule, without ICA and with the sensitivity settings of the analysis plan. Computes the driving index in each stimulation block and in the eyes-closed periods without stimulation. | raw ds006036 |
+| 2 | `01_procesar_eeg.py reposo` | Resting-state features and the same index in ds004504 | raw ds004504 |
+| 3 | `01_procesar_eeg.py derivados` | Block features on the preprocessed files distributed with ds006036 | ds006036 raw and derivatives |
+| 4 | `06_marcadores_ojos.py` | Eye-state markers and duration of the stimulation blocks | ds006036 events |
+| 5 | `05_fiabilidad.py` | Split-half reliability and variance components of the index | `derivados/` |
+| 6 | `03_modelos.R` | Mixed models, their assumptions, alternative estimators, sensitivity analyses, the control for endogenous alpha activity and the exploratory analysis by sex | `derivados/` |
+| 7 | `04_clasificacion.py` | Leave-one-subject-out classification with five models, McNemar test and permutation tests | `derivados/` |
+| 8 | `07_figuras.py` | Figures 1 to 5 from participant-level data and the outputs of steps 5 to 7 | `derivados/`, `resultados/` |
+| 9 | `08_cifras_tablas.py` | Numbers and tables of the manuscript and its supplement | `derivados/`, `resultados/`, `participants.tsv` |
 
-The two Colab notebooks (`EEG_Photic_AD_FTD_Pipeline.ipynb`, `EEG_Resting_LOSO_Pipeline.ipynb`) are the primary entry points. They produce `features_merged.csv`, `features_resting.csv`, and `wpli_10Hz.csv`.
-
-For statistical modeling (R):
-
-```r
-source("code/analysis_lme4.R")
-```
-
-### 4. Robustness analyses (Python)
+Steps 5 to 8 run on the files included here. To repeat steps 4 to 9 without the recordings, a light download of 1.6 MB brings `participants.tsv` and the event files.
 
 ```bash
-python code/tost_wpli.py           # TOST for wPLI, per-pair
-python code/sensitivity_di.py      # DI @ 10 Hz: log, winsor, rank-based
-python code/lmm_sensitivity.py     # LMM under 3 transforms, marginal @ 10 Hz
+python download/download_openneuro.py ds006036 --light
+bash reanalysis/correr_todo.sh 4
 ```
 
-### 5. Regenerate figures
+On 11-12-2026 a copy of this repository ran the nine steps in 15 minutes on a Mac with an Apple M5 Pro chip (macOS 27), with the data downloaded and checked by `download/download_openneuro.py` and `N_PERM=20`. With the default 500 permutations, step 7 took about one hour in the original run. Every file in `reanalysis/derivados/`, `reanalysis/resultados/` and `reanalysis/figuras/` came out identical to the one here, except the outputs of the permutation tests and the AUC of the elastic-net logistic regression. PDF files differed only in their creation date and console logs only in run times, paths and progress lines. The elastic-net model uses the `saga` solver of scikit-learn without a fixed `random_state`, so its predicted probabilities change slightly between runs (by up to 6 × 10⁻⁴ in a test of ten folds) while its predicted classes stay the same. In that run, the upper limit of the 95% confidence interval of its AUC with photic features was 0.652 instead of 0.653.
 
-```bash
-python code/generate_figures.py
-```
+Notes on the code.
 
-## Key results
+- Comments and console messages are in Spanish.
+- Labels B1 and B2 in comments, console logs and file names (for example `reanalysis/resultados/B1_modelos.csv`) mark analyses added in version 2.0.0. B1 is the control for endogenous alpha activity, and B2 the preprocessing without ICA or without the rule that keeps components near the stimulation frequencies.
+- On macOS, xgboost needs the OpenMP library (libomp). `correr_todo.sh` points it to the copy shipped with scikit-learn through `DYLD_LIBRARY_PATH`, so libomp does not have to be installed with Homebrew. On Linux this is not needed.
+- The permutation tests of step 7 use 500 label permutations, the default. The environment variables `N_PERM`, `N_PERM_H5` and `N_BOOT` lower the number of permutations and bootstrap resamples for a quick check of the code.
+- `code/pipeline_resting_loso.py` is kept because step 2 imports its preprocessing and feature functions. Its classification step computed the multiclass AUC of XGBoost with the probability columns in a different class order from the labels. `reanalysis/04_clasificacion.py` replaces that step and uses the same class order for both. `code/pipeline_photic.py` also computes the weighted phase lag index, which this version does not use.
+- Absolute paths in the console logs were shortened to paths relative to the repository root. The logs `salida_01_*_lote*.txt` come from the original run, which processed the recordings in batches.
 
-Full details in the manuscript. Highlights:
+## Version history
 
-- **DI @ 10 Hz**: reduced ~50% in both AD (β = -6.96, p = 0.004) and FTD (β = -6.74, p = 0.012). Effect robust across log, winsor, and rank-based transforms (all p < 0.05).
-- **Resting IAF slowing**: AD Δ = -1.54 Hz (p < 0.001); FTD Δ = -0.69 Hz (p = 0.11).
-- **Resting TAR**: 6.1-fold elevation in AD, 3.3-fold in FTD.
-- **wPLI**: no group differences but **equivalence not established** (TOST p ≥ 0.16); analysis underpowered for FTD (n = 13).
-- **DI split-half reliability @ 10 Hz**: ICC = 0.06 (Fisher-z 95% CI [-0.56, +0.64]).
-- **LOSO SVM-RBF**: 0.577 (resting) vs 0.543 (combined). McNemar p = 0.85: photic adds no diagnostic value.
-- **AD ≈ FTD** confirmed via TOST equivalence (p = 0.027, margin ±4 DI units).
+**2.0.0** (December 2026). Reanalysis from the raw recordings of ds006036 1.1.0 and ds004504 1.0.9 for the manuscript submitted in December 2026. It replaces all derived data, results and figures of version 1.0.
+
+**1.0** (May to July 2026, tag `v1.0-submission`). Companion of the 2026 preprint "Selective 10-Hz photic driving deficit shared between Alzheimer's and frontotemporal dementia". It used the file names of ds006036 version 1.0.7. Of the 86 photic recordings it analyzed, 81 carried the identifier of another participant of the same diagnostic group, and with it that person's age, sex, MMSE score and resting recording, 2 carried their own, and 3 are no longer part of the dataset (`relabeling/mapa_ds006036_v1.0.7_a_v1.1.0.csv`). Its figures came from `code/generate_figures.py`, which did not read the analysis outputs. It simulated the participant-level points from the group means and standard deviations, used values typed into the script for the reliability and epoch panels, and drew the permutation distribution from a normal curve. Version 1.0 remains at its tag for reference and should not be used for new analyses.
 
 ## Citation
 
-If you use this code or derived data, please cite the manuscript (details will be added upon acceptance).
+Please cite the article once it is published. Until then, cite this repository with the metadata in `CITATION.cff`. An earlier version of the work was posted as a preprint on medRxiv (https://doi.org/10.64898/2026.07.23.26358714) and SSRN (https://doi.org/10.2139/ssrn.7271529). The dataset authors ask that ds006036 be cited together with its data descriptor (https://doi.org/10.3390/data10050064) and ds004504 with its data descriptor (https://doi.org/10.3390/data8060095) and the first study that used it (https://doi.org/10.1109/ACCESS.2023.3294618).
 
 ## License
 
-Code: MIT. Derived data files: CC-BY 4.0. Raw EEG datasets follow their OpenNeuro CC0 license.
+The code is released under the MIT license (`LICENSE`). The subject-level features, analysis outputs and figures are released under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The OpenNeuro datasets keep their CC0 license.
+
+## Resumen en español
+
+Este repositorio contiene el código, las características por participante y las salidas de todos los análisis del manuscrito «Photic driving at 10 Hz in Alzheimer's disease and frontotemporal dementia and its overlap with endogenous alpha activity», enviado a publicación en diciembre de 2026. Usa ds006036 versión 1.1.0 y ds004504 versión 1.0.9 de OpenNeuro (CC0), que `download/download_openneuro.py` baja y verifica archivo por archivo. `bash reanalysis/correr_todo.sh` corre el análisis completo, de los registros crudos a las cifras, tablas y figuras del manuscrito. Con la descarga ligera (`--light`) y `bash reanalysis/correr_todo.sh 4` basta con las características que trae el repositorio. Los comentarios de los scripts están en español. La versión 1.0 (etiqueta `v1.0-submission`) acompañó el preprint de 2026, usó los nombres de archivo de ds006036 1.0.7 y figuras simuladas, y quedó reemplazada por esta.

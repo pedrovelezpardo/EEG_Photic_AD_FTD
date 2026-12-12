@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# R
+.Rhistory
+.RData
+
+# OS
+.DS_Store
+Thumbs.db
+
+# OpenNeuro data, downloaded by download/download_openneuro.py
+/data/
+*.part
+
+# Intermediate files written by reanalysis/01_procesar_eeg.py (not read by later steps)
+reanalysis/derivados/por_sujeto/
+reanalysis/derivados/epocas_post_reposo.npz
+
+# 600-dpi TIFF copies written by reanalysis/07_figuras.py (the PDF and PNG files are kept)
+reanalysis/figuras/*.tiff

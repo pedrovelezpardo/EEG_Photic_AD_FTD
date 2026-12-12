@@ -1,0 +1,5 @@
+reposo: mne 1.13.2, numpy 2.4.6 | 88 sujetos, 3 por procesar
+  1/3 sub-086: ok (12 s) | 12 s
+  2/3 sub-087: ok (14 s) | 14 s
+  3/3 sub-088: ok (15 s) | 15 s
+reanalysis/derivados/features_reposo_reposo.csv: 88 sujetos, 58 columnas
